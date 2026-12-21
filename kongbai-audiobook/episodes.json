@@ -1,0 +1,37 @@
+{
+ "book": "全球末日，我的空白異能吞噬諸天",
+ "completedEpisodes": 5,
+ "targetEpisodes": 1000,
+ "episodes": [
+  {
+   "episode": 1,
+   "title": "空白F級",
+   "durationSecs": 596.4,
+   "audio": "audio/ep001.b64.txt"
+  },
+  {
+   "episode": 2,
+   "title": "第一顆星",
+   "durationSecs": 558.7,
+   "audio": "audio/ep002.b64.txt"
+  },
+  {
+   "episode": 3,
+   "title": "半份糧與影雷瞬殺",
+   "durationSecs": 570.8,
+   "audio": "audio/ep003.b64.txt"
+  },
+  {
+   "episode": 4,
+   "title": "夜闖學校，誰敢扣我妹妹",
+   "durationSecs": 571.5,
+   "audio": "audio/ep004.b64.txt"
+  },
+  {
+   "episode": 5,
+   "title": "一招廢王虎",
+   "durationSecs": 584.0,
+   "audio": "audio/ep005.b64.txt"
+  }
+ ]
+}

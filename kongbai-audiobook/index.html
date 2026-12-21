@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>全球末日，我的空白異能吞噬諸天</title>
+<meta name="theme-color" content="#0b0e17">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="空白異能">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#0b0e17;color:#e8ecf6;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;padding-bottom:190px}
+header{padding:20px 16px 8px;display:flex;gap:14px;align-items:center}
+header img{width:76px;height:76px;border-radius:14px;object-fit:cover;box-shadow:0 8px 28px rgba(0,0,0,.6)}
+h1{margin:0;font-size:26px;letter-spacing:2px}
+.sub{color:#9aa7c7;font-size:13px;margin-top:4px}
+#continue{margin:10px 16px;padding:12px 14px;background:linear-gradient(135deg,#1b2440,#141a2e);border:1px solid #2b3a63;border-radius:14px;display:none;width:calc(100% - 32px);color:#fff;text-align:left;font-size:15px}
+#list{padding:6px 12px}
+.ep{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#121828;border:1px solid #1f2a47;color:#e8ecf6;border-radius:14px;padding:12px 14px;margin:8px 0;font-size:15px}
+.ep.playing{border-color:#e8b34b;background:#1a2036}
+.ep .no{color:#e8b34b;font-weight:700;min-width:52px}
+.ep .t{flex:1}
+.ep .d{color:#8b98b8;font-size:12px}
+.ep .done{color:#5fd08a;font-size:12px}
+#player{position:fixed;left:0;right:0;bottom:0;background:rgba(13,17,30,.97);border-top:1px solid #2b3a63;padding:10px 14px calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}
+#nowTitle{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#seek{width:100%;margin:8px 0 2px;accent-color:#e8b34b}
+.times{display:flex;justify-content:space-between;color:#8b98b8;font-size:12px}
+.controls{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
+button{background:#1b2440;color:#fff;border:1px solid #2b3a63;border-radius:999px;padding:9px 13px;font-size:14px}
+button:active{background:#2b3a63}
+#playBtn{background:#e8b34b;color:#14100a;font-weight:800;padding:11px 22px;font-size:16px;border:none}
+#skipIntro{display:none;background:#7a2e2e;border-color:#a84a4a}
+.row{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:8px;flex-wrap:wrap;font-size:13px;color:#9aa7c7}
+select,input[type=number]{background:#1b2440;color:#fff;border:1px solid #2b3a63;border-radius:8px;padding:6px}
+input[type=number]{width:56px}
+#sleepInfo{color:#e8b34b}
+</style>
+</head>
+<body>
+<header>
+<img src="cover.svg" alt="封面">
+<div><h1>全球末日</h1><div class="sub">我的空白異能吞噬諸天 · AI 多人演播</div><div class="sub" id="count"></div></div>
+</header>
+<button id="continue"></button>
+<div id="list"></div>
+
+<div id="player">
+<div id="nowTitle">選一集開始聽</div>
+<input id="seek" type="range" min="0" max="1000" value="0">
+<div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+<div class="controls">
+<button id="prevBtn">上一集</button>
+<button data-skip="-30">-30秒</button>
+<button data-skip="-15">-15秒</button>
+<button id="playBtn">播放</button>
+<button data-skip="15">+15秒</button>
+<button data-skip="30">+30秒</button>
+<button id="nextBtn">下一集</button>
+<button id="skipIntro">跳過片頭</button>
+</div>
+<div class="row">
+<label>倍速 <select id="rate">
+<option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>1.75</option><option>2</option><option>3</option>
+</select></label>
+<label>跳片頭 <input type="number" id="skipHead" min="0" max="60" value="6">秒</label>
+<label>跳片尾 <input type="number" id="skipTail" min="0" max="60" value="6">秒</label>
+<label>睡眠 <input type="number" id="sleepMin" min="1" max="180" value="30">分</label>
+<button id="sleepBtn">設定睡眠</button><span id="sleepInfo"></span>
+</div>
+</div>
+<audio id="audio" preload="auto" playsinline></audio>
+
+<script>
+const $=id=>document.getElementById(id);
+const audio=$('audio');
+let eps=[],cur=null,sleepEnd=0,sleepTimer=null;
+const store={
+ get(k,d){try{const v=localStorage.getItem('kb_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+ set(k,v){try{localStorage.setItem('kb_'+k,JSON.stringify(v))}catch(e){}}
+};
+$('skipHead').value=store.get('skipHead',6);
+$('skipTail').value=store.get('skipTail',6);
+$('rate').value=String(store.get('rate',1));
+function fmt(s){if(!isFinite(s))return'0:00';s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function progressMap(){return store.get('progress',{})}
+function saveProgress(){
+ if(!cur)return;
+ const m=progressMap();m[cur.episode]={pos:audio.currentTime,dur:audio.duration||cur.durationSecs};
+ store.set('progress',m);store.set('last',cur.episode);
+}
+function renderList(){
+ const m=progressMap();
+ $('list').innerHTML=eps.map(e=>{
+  const p=m[e.episode];const done=p&&p.dur&&p.pos>p.dur-15;
+  return `<button class="ep ${cur&&cur.episode===e.episode?'playing':''}" data-ep="${e.episode}">
+   <span class="no">第${e.episode}集</span><span class="t">${e.title}</span>
+   ${done?'<span class="done">聽完</span>':(p&&p.pos>10?`<span class="d">聽到 ${fmt(p.pos)}</span>`:'')}
+   <span class="d">${fmt(e.durationSecs)}</span></button>`;
+ }).join('');
+ document.querySelectorAll('.ep').forEach(b=>b.onclick=()=>playEpisode(+b.dataset.ep,false));
+ const last=store.get('last',null);
+ if(last&&eps.some(e=>e.episode===last)){
+  const e=eps.find(x=>x.episode===last),p=m[last];
+  $('continue').style.display='block';
+  $('continue').textContent=`▶ 繼續聽：第${e.episode}集 ${e.title}${p?'（'+fmt(p.pos)+'）':''}`;
+  $('continue').onclick=()=>playEpisode(last,true);
+ }
+}
+function setMediaSession(){
+ if(!('mediaSession' in navigator)||!cur)return;
+ navigator.mediaSession.metadata=new MediaMetadata({
+  title:`第${cur.episode}集 ${cur.title}`,artist:'AI多人演播',album:'全球末日，我的空白異能吞噬諸天',
+  artwork:[{src:'cover.svg',sizes:'512x512',type:'image/svg+xml'}]
+ });
+ const h=(a,f)=>{try{navigator.mediaSession.setActionHandler(a,f)}catch(e){}};
+ h('play',()=>audio.play());h('pause',()=>audio.pause());
+ h('seekbackward',d=>audio.currentTime=Math.max(0,audio.currentTime-(d.seekOffset||15)));
+ h('seekforward',d=>audio.currentTime=Math.min(audio.duration||1e9,audio.currentTime+(d.seekOffset||15)));
+ h('previoustrack',()=>step(-1));h('nexttrack',()=>step(1));
+ h('seekto',d=>{if(d.seekTime!=null)audio.currentTime=d.seekTime});
+}
+const blobCache={};
+async function loadAudio(e){
+ if(blobCache[e.episode])return blobCache[e.episode];
+ const t=await (await fetch(e.audio)).text();
+ const bin=atob(t.trim());const bytes=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+ const url=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
+ blobCache[e.episode]=url;return url;
+}
+async function playEpisode(n,resume){
+ const e=eps.find(x=>x.episode===n);if(!e)return;
+ const same=cur&&cur.episode===n;
+ cur=e;
+ if(!same){$('nowTitle').textContent='載入中…';audio.src=await loadAudio(e); const nx=eps.find(x=>x.episode===n+1); if(nx)loadAudio(nx).catch(()=>{});}
+ audio.playbackRate=+$('rate').value;
+ $('nowTitle').textContent=`第${e.episode}集 ${e.title}`;
+ const head=+$('skipHead').value||0;
+ const p=progressMap()[n];
+ const startAt=resume&&p&&p.pos>head+2&&p.pos<(p.dur||e.durationSecs)-15?p.pos:head;
+ const begin=()=>{try{audio.currentTime=startAt}catch(err){} audio.play().catch(()=>{});};
+ if(audio.readyState>=1)begin();else audio.addEventListener('loadedmetadata',begin,{once:true});
+ setMediaSession();renderList();
+}
+function step(d){if(!cur)return;const i=eps.findIndex(e=>e.episode===cur.episode);const n=eps[i+d];if(n)playEpisode(n,false);}
+$('playBtn').onclick=()=>{
+ if(!cur){if(eps.length)playEpisode(store.get('last',eps[0].episode),true);return;}
+ if(audio.paused)audio.play().catch(()=>{});else audio.pause();
+};
+$('prevBtn').onclick=()=>step(-1);
+$('nextBtn').onclick=()=>step(1);
+document.querySelectorAll('[data-skip]').forEach(b=>b.onclick=()=>{
+ audio.currentTime=Math.max(0,Math.min(audio.duration||1e9,audio.currentTime+(+b.dataset.skip)));
+});
+$('skipIntro').onclick=()=>{audio.currentTime=+$('skipHead').value||0;};
+$('rate').onchange=()=>{audio.playbackRate=+$('rate').value;store.set('rate',+$('rate').value);};
+$('skipHead').onchange=()=>store.set('skipHead',+$('skipHead').value||0);
+$('skipTail').onchange=()=>store.set('skipTail',+$('skipTail').value||0);
+$('seek').oninput=()=>{if(audio.duration)audio.currentTime=$('seek').value/1000*audio.duration;};
+audio.addEventListener('play',()=>{$('playBtn').textContent='暫停';if('mediaSession' in navigator)navigator.mediaSession.playbackState='playing';});
+audio.addEventListener('pause',()=>{$('playBtn').textContent='播放';saveProgress();if('mediaSession' in navigator)navigator.mediaSession.playbackState='paused';});
+let lastSave=0,tailFired=false;
+audio.addEventListener('timeupdate',()=>{
+ $('cur').textContent=fmt(audio.currentTime);
+ $('dur').textContent=fmt(audio.duration);
+ if(audio.duration)$('seek').value=audio.currentTime/audio.duration*1000;
+ const head=+$('skipHead').value||0;
+ $('skipIntro').style.display=(head>0&&audio.currentTime<head)?'inline-block':'none';
+ const tail=+$('skipTail').value||0;
+ if(tail>0&&audio.duration&&!tailFired&&audio.duration-audio.currentTime<=tail&&audio.currentTime>10){
+  tailFired=true;saveProgress();step(1);
+ }
+ if(Date.now()-lastSave>5000){lastSave=Date.now();saveProgress();}
+ if('mediaSession' in navigator&&navigator.mediaSession.setPositionState&&audio.duration){
+  try{navigator.mediaSession.setPositionState({duration:audio.duration,playbackRate:audio.playbackRate,position:Math.min(audio.currentTime,audio.duration)});}catch(e){}
+ }
+});
+audio.addEventListener('loadedmetadata',()=>{tailFired=false;});
+audio.addEventListener('ended',()=>{saveProgress();if(!tailFired)step(1);});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveProgress();});
+window.addEventListener('pagehide',saveProgress);
+$('sleepBtn').onclick=()=>{
+ const mins=Math.min(180,Math.max(1,+$('sleepMin').value||30));
+ sleepEnd=Date.now()+mins*60000;
+ clearInterval(sleepTimer);
+ const tick=()=>{
+  const left=sleepEnd-Date.now();
+  if(left<=0){clearInterval(sleepTimer);audio.pause();$('sleepInfo').textContent='睡眠時間到，已暫停';return;}
+  $('sleepInfo').textContent='睡眠剩 '+fmt(left/1000);
+ };
+ tick();sleepTimer=setInterval(tick,1000);
+};
+fetch('episodes.json').then(r=>r.json()).then(d=>{
+ eps=d.episodes;
+ $('count').textContent=`已更新 ${eps.length} 集 / 目標 ${d.targetEpisodes} 集`;
+ renderList();
+}).catch(()=>{$('count').textContent='集數清單載入失敗';});
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script></body>
+</html>
