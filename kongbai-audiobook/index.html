@@ -115,8 +115,8 @@ h1 .gold{background:linear-gradient(90deg,#ffe3a1,#f0b84a,#ff8a5c);-webkit-backg
 <div class="actions"><button class="btn gold" id="sleepStart">開始睡眠定時</button><button class="btn" id="sleepCancel">取消定時</button><button class="btn" data-close>關閉</button></div></div></div>
 <div class="sheet" id="setSheet"><div class="panel"><h3>播放設定</h3><p>和 App 一樣的跳過頭尾與自動連播設定。</p>
 <div class="setrow"><div>自動連播下一集<small>播完自動接下一集，鎖屏也連播</small></div><button class="switch on" id="autoNext" aria-label="自動連播開關"></button></div>
-<div class="setrow"><div>跳過片頭<small>每集開始自動跳過 0–60 秒</small></div><div class="stepper"><button data-step="head:-1">−</button><output id="headOut">6 秒</output><button data-step="head:1">＋</button></div></div>
-<div class="setrow"><div>跳過片尾<small>剩餘秒數到達時自動接下一集</small></div><div class="stepper"><button data-step="tail:-1">−</button><output id="tailOut">6 秒</output><button data-step="tail:1">＋</button></div></div>
+<div class="setrow"><div>跳過片頭<small>每集開始自動跳過 0–60 秒</small></div><div class="stepper"><button data-step="head:-1">−</button><output id="headOut">0 秒</output><button data-step="head:1">＋</button></div></div>
+<div class="setrow"><div>跳過片尾<small>剩餘秒數到達時自動接下一集</small></div><div class="stepper"><button data-step="tail:-1">−</button><output id="tailOut">0 秒</output><button data-step="tail:1">＋</button></div></div>
 <button class="btn" data-close>完成</button></div></div>
 <div id="toast"></div>
 <audio id="audio" preload="auto" playsinline></audio><!-- autoplay-fix v2 sync-switch preload watchdog -->
@@ -125,7 +125,7 @@ const COVER="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYF
 const $=id=>document.getElementById(id),audio=$('audio');
 let eps=[],cur=null,blobCache={},blobPromise={},loadingEp=null,tailFired=false,lastSave=0,stallTimer=null,sleepEnd=0,sleepTimer=null,customSleep=30,wantPlay=false,advancedFrom=null,playRetryTimer=null;
 const store={get(k,d){try{const v=localStorage.getItem('kb_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('kb_'+k,JSON.stringify(v))}catch(e){}}};
-let rate=store.get('rate',1),head=store.get('skipHead',6),tail=store.get('skipTail',6),autoNext=store.get('autoNext',true);
+let rate=store.get('rate',1),head=store.get('skipHeadV2',0),tail=store.get('skipTailV2',0),autoNext=store.get('autoNextV2',true);
 const RATES=[0.75,1,1.25,1.5,1.75,2,2.5,3];
 function fmt(s){if(!isFinite(s)||s<0)s=0;s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1800)}
@@ -179,7 +179,7 @@ function startEpisode(e,url,resume){cur=e;tailFired=false;advancedFrom=null;want
  audio.addEventListener('loadedmetadata',()=>{if(cur&&cur.episode===e.episode&&audio.currentTime<startAt-1){try{audio.currentTime=startAt}catch(err){}}if(wantPlay&&audio.paused)tryPlay()},{once:true});
  mediaSession();preloadNext()}
 function playEpisode(n,resume){const e=eps.find(x=>x.episode===n);if(!e)return;
- if(cur&&cur.episode===n&&audio.src){wantPlay=audio.paused;audio.paused?tryPlay():audio.pause();return}
+ if(cur&&cur.episode===n&&audio.src&&!audio.ended){wantPlay=audio.paused;audio.paused?tryPlay():audio.pause();return}
  saveProgress();wantPlay=true;
  if(blobCache[n]){startEpisode(e,blobCache[n],resume);return} /* 已預載：同步切集 */
  cur=e;tailFired=false;loadingEp=n;
@@ -189,8 +189,7 @@ function playEpisode(n,resume){const e=eps.find(x=>x.episode===n);if(!e)return;
   setTimeout(()=>{if(wantPlay&&cur&&cur.episode===n)playEpisode(n,resume)},1500)})}
 function autoAdvance(fromEp){if(!autoNext||advancedFrom===fromEp)return;
  if(!cur||cur.episode!==fromEp)return;advancedFrom=fromEp;saveProgress();step(1)}
-function step(d){if(!cur)return;const i=eps.findIndex(e=>e.episode===cur.episode),n=eps[i+d];
- if(n)playEpisode(n,false);else toast(d>0?'已經是最新一集':'已經是第1集')}
+function step(d){if(!eps.length){toast('集數載入中，請稍候');return}const base=cur?cur.episode:(store.get('last',eps[0].episode));let i=eps.findIndex(e=>e.episode===base);if(i<0)i=0;const n=eps[i+d];if(n){wantPlay=true;playEpisode(n.episode,false)}else toast(d>0?'已經是最新一集':'已經是第1集')}
 function seekBy(s){if(!cur)return;audio.currentTime=Math.max(0,Math.min(audio.duration||1e9,audio.currentTime+s));saveProgress()}
 $('playBtn').onclick=()=>{if(!cur){playEpisode(store.get('last',eps[0]&&eps[0].episode),true);return}
  if(!audio.src){playEpisode(cur.episode,true);return}
@@ -257,10 +256,10 @@ $('sleepCancel').onclick=()=>{clearInterval(sleepTimer);sleepEnd=0;$('sleepLabel
 function renderSet(){$('headOut').textContent=head+' 秒';$('tailOut').textContent=tail+' 秒';
  $('autoNext').classList.toggle('on',autoNext)}
 $('setBtn').onclick=()=>{renderSet();$('setSheet').classList.add('open')};
-$('autoNext').onclick=()=>{autoNext=!autoNext;store.set('autoNext',autoNext);renderSet();toast(autoNext?'自動連播已開啟':'自動連播已關閉')};
+$('autoNext').onclick=()=>{autoNext=!autoNext;store.set('autoNextV2',autoNext);renderSet();toast(autoNext?'自動連播已開啟':'自動連播已關閉')};
 document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{const[k,d]=b.dataset.step.split(':');
- if(k==='head'){head=Math.max(0,Math.min(60,head+ +d));store.set('skipHead',head)}
- else{tail=Math.max(0,Math.min(60,tail+ +d));store.set('skipTail',tail)}renderSet()});
+ if(k==='head'){head=Math.max(0,Math.min(60,head+ +d));store.set('skipHeadV2',head)}
+ else{tail=Math.max(0,Math.min(60,tail+ +d));store.set('skipTailV2',tail)}renderSet()});
 function closeSheets(){document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('open'))}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeSheets);
 document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)closeSheets()}));

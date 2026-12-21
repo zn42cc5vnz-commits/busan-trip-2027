@@ -1,37 +1,97 @@
 {
  "book": "全球末日，我的空白異能吞噬諸天",
- "completedEpisodes": 5,
+ "completedEpisodes": 15,
  "targetEpisodes": 1000,
  "episodes": [
   {
    "episode": 1,
    "title": "空白F級",
-   "durationSecs": 596.4,
+   "durationSecs": 585.2,
    "audio": "audio/ep001.b64.txt"
   },
   {
    "episode": 2,
    "title": "第一顆星",
-   "durationSecs": 558.7,
+   "durationSecs": 545.5,
    "audio": "audio/ep002.b64.txt"
   },
   {
    "episode": 3,
    "title": "半份糧與影雷瞬殺",
-   "durationSecs": 570.8,
+   "durationSecs": 555.8,
    "audio": "audio/ep003.b64.txt"
   },
   {
    "episode": 4,
    "title": "夜闖學校，誰敢扣我妹妹",
-   "durationSecs": 571.5,
+   "durationSecs": 558.5,
    "audio": "audio/ep004.b64.txt"
   },
   {
    "episode": 5,
    "title": "一招廢王虎",
-   "durationSecs": 584.0,
+   "durationSecs": 571.9,
    "audio": "audio/ep005.b64.txt"
+  },
+  {
+   "episode": 6,
+   "title": "裝弱到頭",
+   "durationSecs": 592.3,
+   "audio": "audio/ep006.b64.txt"
+  },
+  {
+   "episode": 7,
+   "title": "複檢台上，空白依舊",
+   "durationSecs": 526.5,
+   "audio": "audio/ep007.b64.txt"
+  },
+  {
+   "episode": 8,
+   "title": "黑虎殘部引犬圍棚",
+   "durationSecs": 577.4,
+   "audio": "audio/ep008.b64.txt"
+  },
+  {
+   "episode": 9,
+   "title": "同源強化，影星再亮",
+   "durationSecs": 554.3,
+   "audio": "audio/ep009.b64.txt"
+  },
+  {
+   "episode": 10,
+   "title": "腐鴉夜襲，星位已滿",
+   "durationSecs": 555.3,
+   "audio": "audio/ep010.b64.txt"
+  },
+  {
+   "episode": 11,
+   "title": "暫封一顆星",
+   "durationSecs": 569.4,
+   "audio": "audio/ep011.b64.txt"
+  },
+  {
+   "episode": 12,
+   "title": "影狼夜襲，消化期別惹我",
+   "durationSecs": 576.7,
+   "audio": "audio/ep012.b64.txt"
+  },
+  {
+   "episode": 13,
+   "title": "財團車隊的試探",
+   "durationSecs": 576.8,
+   "audio": "audio/ep013.b64.txt"
+  },
+  {
+   "episode": 14,
+   "title": "半座藥房換一條命",
+   "durationSecs": 550.5,
+   "audio": "audio/ep014.b64.txt"
+  },
+  {
+   "episode": 15,
+   "title": "秦無雙的價碼",
+   "durationSecs": 530.0,
+   "audio": "audio/ep015.b64.txt"
   }
  ]
 }
