@@ -1,6 +1,6 @@
 {
  "book": "全球末日，我的空白異能吞噬諸天",
- "completedEpisodes": 15,
+ "completedEpisodes": 14,
  "targetEpisodes": 1000,
  "episodes": [
   {
@@ -86,12 +86,6 @@
    "title": "半座藥房換一條命",
    "durationSecs": 550.5,
    "audio": "audio/ep014.b64.txt"
-  },
-  {
-   "episode": 15,
-   "title": "秦無雙的價碼",
-   "durationSecs": 530.0,
-   "audio": "audio/ep015.b64.txt"
   }
  ]
 }
