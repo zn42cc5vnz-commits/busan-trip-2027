@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>電子衣櫥 · My Wardrobe</title>
+<meta name="description" content="粉色法式精品更衣室電子衣櫥：公開同步的衣服、穿搭與統計。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--pink:#f6c9d4;--pink2:#fbe9ee;--rose:#c97b8f;--rose-deep:#a9556e;--gold:#c99a5c;--gold2:#e8cfa3;--cream:#fffaf6;--ink:#5b3a44;--muted:#9a7681;--line:#eed3da}
+body{font-family:"Noto Sans TC",system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,#fdf1f3,#f9e2e8 45%,#f6d7de);min-height:100vh}
+.serif{font-family:"Noto Serif TC",serif}
+/* ===== 開場衣櫥門 ===== */
+#door{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#fdeef1,#f4cdd7 60%,#eeb9c7)}
+#door .glow{position:absolute;top:0;bottom:0;left:50%;width:3px;transform:translateX(-50%);background:linear-gradient(#fff8e6,#ffd98a,#fff8e6);box-shadow:0 0 34px 10px rgba(255,214,140,.85);z-index:3;transition:opacity .6s}
+.panel{position:absolute;top:0;bottom:0;width:50.5%;transition:transform 1.4s cubic-bezier(.7,0,.25,1);background:linear-gradient(105deg,#f3bcc9,#f8d3dc 40%,#f1b3c3);border:1px solid #dfa3b4;box-shadow:inset 0 0 0 10px rgba(255,255,255,.18),inset 0 0 60px rgba(169,85,110,.25)}
+.panel.l{left:0;border-radius:0 18px 18px 0}.panel.r{right:0;border-radius:18px 0 0 18px}
+.panel::before,.panel::after{content:"";position:absolute;left:12%;right:12%;border:2px solid rgba(201,154,92,.75);border-radius:120px 120px 18px 18px;box-shadow:inset 0 0 0 5px rgba(255,250,246,.35)}
+.panel::before{top:16%;height:44%}.panel::after{bottom:9%;height:22%;border-radius:18px}
+.handle{position:absolute;top:52%;width:14px;height:110px;border-radius:8px;background:linear-gradient(90deg,#a97c3f,#f0d9a8,#b98a4b);box-shadow:0 3px 10px rgba(90,50,20,.45);z-index:4;transition:transform 1.4s cubic-bezier(.7,0,.25,1)}
+.handle::before,.handle::after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffeec4,#c99a5c 70%)}
+.handle::before{top:-14px}.handle::after{bottom:-14px}
+.handle.l{right:calc(50% + 16px)}.handle.r{left:calc(50% + 16px)}
+#door.open .panel.l{transform:translateX(-104%)}#door.open .panel.r{transform:translateX(104%)}
+#door.open .handle.l{transform:translateX(-52vw)}#door.open .handle.r{transform:translateX(52vw)}
+#door.open .glow,#door.open .door-text{opacity:0}
+.door-text{position:relative;z-index:5;text-align:center;transition:opacity .5s;padding:0 20px}
+.door-text .orn{color:var(--gold);letter-spacing:.5em;font-size:13px}
+.door-text h1{font-family:"Noto Serif TC",serif;font-size:52px;font-weight:900;letter-spacing:.18em;color:#8a4459;text-shadow:0 2px 0 #fff3,0 8px 26px rgba(169,85,110,.35);margin:10px 0 4px}
+.door-text .sub{letter-spacing:.42em;font-size:12px;color:var(--rose-deep)}
+.door-text .tap{margin-top:44vh;display:inline-block;padding:9px 26px;border:1px solid var(--gold);border-radius:999px;color:#8a5a2b;background:rgba(255,250,246,.55);font-size:14px;letter-spacing:.3em;animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(201,154,92,.0)}50%{box-shadow:0 0 0 9px rgba(201,154,92,.18)}}
+/* ===== 主介面 ===== */
+header{position:sticky;top:0;z-index:20;text-align:center;padding:16px 12px 12px;background:linear-gradient(180deg,rgba(251,233,238,.97),rgba(251,233,238,.9));backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .orn{color:var(--gold);font-size:11px;letter-spacing:.5em}
+header h1{font-family:"Noto Serif TC",serif;font-size:30px;font-weight:900;letter-spacing:.22em;color:#8a4459}
+header .sub{font-size:10px;letter-spacing:.42em;color:var(--muted)}
+main{max-width:980px;margin:0 auto;padding:14px 12px 110px}
+.marble{background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(253,240,243,.9)),repeating-linear-gradient(115deg,transparent 0 46px,rgba(201,154,92,.06) 46px 47px);border:1px solid var(--line);border-radius:22px;box-shadow:0 14px 34px rgba(169,85,110,.14);padding:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);font-size:14px;cursor:pointer}
+.chip.on{background:linear-gradient(135deg,var(--rose),var(--rose-deep));color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(169,85,110,.35)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 6px 18px rgba(169,85,110,.1);cursor:pointer}
+.card .ph{aspect-ratio:3/4;background:radial-gradient(90% 90% at 50% 30%,#fff,#fbeef1);display:flex;align-items:center;justify-content:center}
+.card img{width:100%;height:100%;object-fit:contain}
+.card .meta{padding:8px 9px 10px;text-align:center}
+.card .name{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .cat{font-size:11px;color:var(--muted);margin-top:2px}
+.empty{text-align:center;padding:52px 18px;color:var(--muted);line-height:1.9}
+.empty .big{font-family:"Noto Serif TC",serif;font-size:22px;color:#8a4459;letter-spacing:.15em}
+.btn{display:inline-block;padding:11px 24px;border:none;border-radius:999px;background:linear-gradient(135deg,var(--rose),var(--rose-deep));color:#fff;font-size:15px;font-weight:700;letter-spacing:.12em;cursor:pointer;box-shadow:0 8px 20px rgba(169,85,110,.35)}
+.btn.ghost{background:#fff;color:var(--rose-deep);border:1px solid var(--line);box-shadow:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+h2.sec{font-family:"Noto Serif TC",serif;font-size:21px;letter-spacing:.14em;color:#8a4459;margin:4px 0 12px}
+.note{font-size:13px;color:var(--muted);line-height:1.8}
+/* 穿搭 */
+.outfit-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 6px 18px rgba(169,85,110,.1)}
+.outfit-card .slot{aspect-ratio:1/.72;background:radial-gradient(90% 90% at 50% 30%,#fff,#fbeef1);border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.outfit-card .slot img{width:100%;height:100%;object-fit:contain}
+.outfit-card .slot span{font-size:11px;color:var(--muted)}
+.outfit-card .del{width:100%;margin-top:7px;border:none;background:#fbe9ee;color:var(--rose-deep);border-radius:8px;padding:6px;font-size:12px;cursor:pointer}
+.pick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-height:300px;overflow:auto;padding:2px}
+.pick{border:2px solid var(--line);border-radius:12px;background:#fff;padding:5px;cursor:pointer;text-align:center}
+.pick.on{border-color:var(--rose);box-shadow:0 0 0 3px rgba(201,123,143,.25)}
+.pick img{width:100%;aspect-ratio:1;object-fit:contain}
+.pick div{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+input[type=date]{padding:10px 14px;border:1px solid var(--line);border-radius:12px;font-size:15px;background:#fff;color:var(--ink)}
+.plan-item{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin-top:9px;font-size:14px}
+/* 統計 */
+.stat-hero{text-align:center;padding:22px 10px;background:linear-gradient(140deg,#fbe9ee,#fff);border:1px solid var(--line);border-radius:18px}
+.stat-hero .amt{font-family:"Noto Serif TC",serif;font-size:40px;font-weight:900;color:#8a4459}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:500;font-size:12px;letter-spacing:.1em}
+td.r,th.r{text-align:right}
+.badge{display:inline-block;font-size:10px;color:#8a5a2b;border:1px solid var(--gold2);background:#fdf6e9;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+/* 底部分頁 */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:rgba(255,250,246,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:none;background:none;padding:11px 0 9px;font-size:14px;color:var(--muted);cursor:pointer;letter-spacing:.2em}
+nav button .ic{display:block;font-size:20px;margin-bottom:2px}
+nav button.on{color:var(--rose-deep);font-weight:700}
+nav button.on::after{content:"";display:block;width:5px;height:5px;border-radius:50%;background:var(--rose);margin:4px auto 0}
+.hidden{display:none!important}
+dialog{border:none;border-radius:22px;padding:0;max-width:min(92vw,430px);width:100%;box-shadow:0 24px 60px rgba(90,40,55,.35)}
+dialog::backdrop{background:rgba(91,58,68,.45)}
+.dlg{padding:20px;text-align:center}.dlg img{max-width:100%;max-height:52vh;object-fit:contain}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#8a4459;color:#fff;padding:10px 22px;border-radius:999px;font-size:14px;z-index:60;opacity:0;pointer-events:none;transition:opacity .3s}
+.toast.show{opacity:1}
+@media(min-width:760px){.grid{gap:14px}.card .name{font-size:15px}}
+</style>
+</head>
+<body>
+<div id="door" role="button" aria-label="點一下打開衣櫥">
+  <div class="panel l"></div><div class="panel r"></div>
+  <div class="handle l"></div><div class="handle r"></div><div class="glow"></div>
+  <div class="door-text">
+    <div class="orn">✦ ✦ ✦</div>
+    <h1>電子衣櫥</h1>
+    <div class="sub">MY WARDROBE</div>
+    <div><span class="tap">點一下打開</span></div>
+  </div>
+</div>
+
+<header>
+  <div class="orn">✦ ✦ ✦</div>
+  <h1>電子衣櫥</h1>
+  <div class="sub">MY WARDROBE</div>
+</header>
+
+<main>
+  <!-- 衣櫥 -->
+  <section id="tab-wardrobe">
+    <div class="marble">
+      <div class="row"><h2 class="sec">我的衣櫥</h2><span class="note" id="count"></span></div>
+      <div class="chips" id="chips"></div>
+      <div class="grid" id="grid"></div>
+      <div class="empty hidden" id="empty">
+        <div class="big">衣櫥還空著</div>
+        <p>把衣服照片或購物訂單截圖傳給助理，<br>確認清單後就會去背整合進來，<br>任何人打開這個網址都同步看得到。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 穿搭 -->
+  <section id="tab-outfit" class="hidden">
+    <div class="marble">
+      <h2 class="sec">我的穿搭</h2>
+      <div class="grid" id="outfits"></div>
+      <div class="empty hidden" id="outfit-empty"><div class="big">還沒有穿搭</div><p>在下方選上衣、下衣、鞋子，<br>選好直接儲存，不用取名。</p></div>
+      <h2 class="sec" style="margin-top:22px">搭配新穿搭</h2>
+      <p class="note">上衣（吊帶／薄外套／外套／厚外套／厚長袖／薄長袖／短袖／洋裝）</p>
+      <div class="pick-grid" id="pick-top"></div>
+      <p class="note" style="margin-top:12px">下衣（裙子／長裙／短褲／短裙／長褲）</p>
+      <div class="pick-grid" id="pick-bottom"></div>
+      <p class="note" style="margin-top:12px">鞋子</p>
+      <div class="pick-grid" id="pick-shoes"></div>
+      <div style="text-align:center;margin-top:16px"><button class="btn" id="save-outfit">儲存這套穿搭</button></div>
+      <p class="note" style="margin-top:10px;text-align:center">穿搭存在你自己的瀏覽器；衣服本身以這個 GitHub 為準同步。</p>
+    </div>
+    <div class="marble" style="margin-top:14px">
+      <h2 class="sec">每日穿搭計畫</h2>
+      <div class="row">
+        <input type="date" id="plan-date">
+        <select id="plan-outfit" style="padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:15px;max-width:46%"></select>
+        <button class="btn" id="save-plan">排入計畫</button>
+      </div>
+      <div id="plans"></div>
+    </div>
+  </section>
+
+  <!-- 統計 -->
+  <section id="tab-stats" class="hidden">
+    <div class="marble">
+      <h2 class="sec">衣櫥統計</h2>
+      <div class="stat-hero">
+        <div class="note">買衣服總花費</div>
+        <div class="amt" id="total">NT$ 0</div>
+        <div class="note" id="total-note"></div>
+      </div>
+      <h2 class="sec" style="margin-top:20px">各類件數與花費</h2>
+      <table><thead><tr><th>分類</th><th class="r">件數</th><th class="r">花費</th></tr></thead><tbody id="cat-rows"></tbody></table>
+      <h2 class="sec" style="margin-top:20px">價格清單（高到低）</h2>
+      <table><thead><tr><th>名稱</th><th>分類</th><th class="r">價格</th></tr></thead><tbody id="price-rows"></tbody></table>
+      <p class="note" style="margin-top:12px">沒填價格的留空不猜；標「約價」的是訂單截圖上的約略價格，不是實際付款金額。</p>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <button data-tab="wardrobe" class="on"><span class="ic">👗</span>衣櫥</button>
+  <button data-tab="outfit"><span class="ic">🪞</span>穿搭</button>
+  <button data-tab="stats"><span class="ic">📊</span>統計</button>
+</nav>
+
+<dialog id="dlg"><div class="dlg">
+  <img id="dlg-img" alt="">
+  <h2 class="sec" id="dlg-name" style="margin-top:12px"></h2>
+  <p class="note" id="dlg-cat"></p>
+  <div style="margin-top:16px"><button class="btn ghost" onclick="document.getElementById('dlg').close()">關閉</button></div>
+</div></dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+const CATS=["吊帶","薄外套","外套","厚外套","厚長袖","薄長袖","短袖","裙子","長裙","洋裝","短褲","短裙","長褲","鞋子"];
+const TOPS=["吊帶","薄外套","外套","厚外套","厚長袖","薄長袖","短袖","洋裝"];
+const BOTTOMS=["裙子","長裙","短褲","短裙","長褲"];
+let items=[],filter="全部",sel={top:null,bottom:null,shoes:null};
+const $=id=>document.getElementById(id);
+const money=n=>"NT$ "+Number(n).toLocaleString("zh-TW");
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+/* 開場門 */
+$("door").addEventListener("click",()=>{const d=$("door");d.classList.add("open");setTimeout(()=>d.remove(),1500)},{once:true});
+/* 分頁 */
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
+  ["wardrobe","outfit","stats"].forEach(t=>$("tab-"+t).classList.toggle("hidden",t!==b.dataset.tab));
+  window.scrollTo({top:0});
+});
+function imgSrc(it){return it.image||""}
+function renderChips(){
+  $("chips").innerHTML=["全部",...CATS].map(c=>`<button class="chip ${c===filter?"on":""}" data-c="${c}">${c}</button>`).join("");
+  document.querySelectorAll(".chip").forEach(ch=>ch.onclick=()=>{filter=ch.dataset.c;renderChips();renderGrid()});
+}
+function renderGrid(){
+  const list=filter==="全部"?items:items.filter(i=>i.category===filter);
+  $("count").textContent="共 "+items.length+" 件";
+  $("empty").classList.toggle("hidden",list.length>0);
+  $("grid").innerHTML=list.map(i=>`<div class="card" data-id="${i.id}"><div class="ph">${i.image?`<img src="${imgSrc(i)}" alt="${i.name}">`:"<span class='note'>無照片</span>"}</div><div class="meta"><div class="name">${i.name}</div><div class="cat">${i.category}</div></div></div>`).join("");
+  document.querySelectorAll(".card").forEach(c=>c.onclick=()=>{
+    const it=items.find(x=>String(x.id)===c.dataset.id);if(!it)return;
+    $("dlg-img").src=imgSrc(it);$("dlg-name").textContent=it.name;$("dlg-cat").textContent=it.category;
+    $("dlg").showModal();
+  });
+}
+/* 穿搭（localStorage） */
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+function outfitHTML(o,idx){
+  const slot=id=>{const it=items.find(x=>String(x.id)===String(id));
+    return `<div class="slot">${it&&it.image?`<img src="${imgSrc(it)}" alt="${it.name}">`:`<span>${it?it.name:"未選"}</span>`}</div>`};
+  return `<div class="outfit-card">${slot(o.top)}${slot(o.bottom)}${slot(o.shoes)}<button class="del" data-del="${idx}">刪除這套</button></div>`;
+}
+function renderOutfits(){
+  const outfits=load("ew-outfits",[]);
+  $("outfit-empty").classList.toggle("hidden",outfits.length>0);
+  $("outfits").innerHTML=outfits.map(outfitHTML).join("");
+  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{
+    const o=load("ew-outfits",[]);o.splice(+b.dataset.del,1);save("ew-outfits",o);renderOutfits();renderPlans();toast("已刪除");
+  });
+  $("plan-outfit").innerHTML=outfits.map((o,i)=>`<option value="${i}">第 ${i+1} 套穿搭</option>`).join("")||'<option value="">先儲存一套穿搭</option>';
+}
+function renderPicks(){
+  const mk=(el,cats,key)=>{
+    const list=items.filter(i=>cats.includes(i.category));
+    $(el).innerHTML=list.length?list.map(i=>`<div class="pick ${String(sel[key])===String(i.id)?"on":""}" data-k="${key}" data-id="${i.id}">${i.image?`<img src="${imgSrc(i)}" alt="${i.name}">`:""}<div>${i.name}</div></div>`).join(""):'<p class="note">這一類還沒有衣服</p>';
+  };
+  mk("pick-top",TOPS,"top");mk("pick-bottom",BOTTOMS,"bottom");mk("pick-shoes",["鞋子"],"shoes");
+  document.querySelectorAll(".pick").forEach(p=>p.onclick=()=>{
+    sel[p.dataset.k]=String(sel[p.dataset.k])===p.dataset.id?null:p.dataset.id;renderPicks();
+  });
+}
+$("save-outfit").onclick=()=>{
+  if(!sel.top&&!sel.bottom&&!sel.shoes){toast("先選至少一件");return}
+  const o=load("ew-outfits",[]);o.push({...sel});save("ew-outfits",o);
+  sel={top:null,bottom:null,shoes:null};renderPicks();renderOutfits();toast("穿搭已儲存");
+};
+/* 每日計畫 */
+function renderPlans(){
+  const plans=load("ew-plans",[]).sort((a,b)=>a.date<b.date?-1:1);
+  $("plans").innerHTML=plans.length?plans.map((p,i)=>`<div class="plan-item"><span>${p.date}　第 ${p.outfit+1} 套穿搭</span><button class="btn ghost" style="padding:6px 14px" data-plan="${i}">刪除</button></div>`).join(""):'<p class="note" style="margin-top:10px">還沒有排計畫</p>';
+  document.querySelectorAll("[data-plan]").forEach(b=>b.onclick=()=>{
+    const p=load("ew-plans",[]).sort((a,b)=>a.date<b.date?-1:1);p.splice(+b.dataset.plan,1);save("ew-plans",p);renderPlans();
+  });
+}
+$("save-plan").onclick=()=>{
+  const d=$("plan-date").value,v=$("plan-outfit").value;
+  if(!d||v===""){toast("選日期和穿搭");return}
+  const p=load("ew-plans",[]);p.push({date:d,outfit:+v});save("ew-plans",p);renderPlans();toast("已排入計畫");
+};
+/* 統計 */
+function renderStats(){
+  const priced=items.filter(i=>i.price!=null&&i.price!=="");
+  const total=priced.reduce((s,i)=>s+Number(i.price),0);
+  $("total").textContent=money(total);
+  $("total-note").textContent=`共 ${items.length} 件，其中 ${priced.length} 件有價格${items.length-priced.length?`，${items.length-priced.length} 件未填（留空不猜）`:""}`;
+  $("cat-rows").innerHTML=CATS.map(c=>{
+    const list=items.filter(i=>i.category===c);
+    const sum=list.filter(i=>i.price!=null&&i.price!=="").reduce((s,i)=>s+Number(i.price),0);
+    return `<tr><td>${c}</td><td class="r">${list.length}</td><td class="r">${list.some(i=>i.price!=null&&i.price!=="")?money(sum):"—"}</td></tr>`;
+  }).join("");
+  const sorted=[...items].sort((a,b)=>(b.price??-1)-(a.price??-1));
+  $("price-rows").innerHTML=sorted.length?sorted.map(i=>`<tr><td>${i.name}${i.approx?'<span class="badge">約價</span>':""}</td><td>${i.category}</td><td class="r">${i.price!=null&&i.price!==""?money(i.price):"—"}</td></tr>`).join(""):'<tr><td colspan="3" class="note">還沒有衣服</td></tr>';
+}
+/* 載入公開資料（GitHub 為唯一來源） */
+fetch("data/wardrobe.json?v="+Date.now()).then(r=>r.json()).then(d=>{
+  items=d.items||[];renderChips();renderGrid();renderPicks();renderOutfits();renderPlans();renderStats();
+}).catch(()=>{renderChips();renderGrid();renderPicks();renderOutfits();renderPlans();renderStats();toast("資料載入失敗，請重新整理")});
+</script>
+</body>
+</html>
