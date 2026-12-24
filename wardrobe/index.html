@@ -4,13 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>電子衣櫥 · My Wardrobe</title>
-<meta name="description" content="粉色法式精品更衣室電子衣櫥：公開同步的衣服、穿搭與統計。">
+<meta name="description" content="粉色法式精品更衣室電子衣櫥：公開同步的衣服、穿搭與統計。個人紀錄存在自己的瀏覽器，衣服更新不會讓紀錄消失。">
+<meta name="theme-color" content="#f6c9d4">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="電子衣櫥">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{--pink:#f6c9d4;--pink2:#fbe9ee;--rose:#c97b8f;--rose-deep:#a9556e;--gold:#c99a5c;--gold2:#e8cfa3;--cream:#fffaf6;--ink:#5b3a44;--muted:#9a7681;--line:#eed3da}
 body{font-family:"Noto Sans TC",system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,#fdf1f3,#f9e2e8 45%,#f6d7de);min-height:100vh}
+button{font-family:inherit}
 .serif{font-family:"Noto Serif TC",serif}
 /* ===== 開場衣櫥門 ===== */
 #door{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#fdeef1,#f4cdd7 60%,#eeb9c7)}
@@ -30,56 +39,91 @@ body{font-family:"Noto Sans TC",system-ui,sans-serif;color:var(--ink);background
 .door-text .orn{color:var(--gold);letter-spacing:.5em;font-size:13px}
 .door-text h1{font-family:"Noto Serif TC",serif;font-size:52px;font-weight:900;letter-spacing:.18em;color:#8a4459;text-shadow:0 2px 0 #fff3,0 8px 26px rgba(169,85,110,.35);margin:10px 0 4px}
 .door-text .sub{letter-spacing:.42em;font-size:12px;color:var(--rose-deep)}
-.door-text .tap{margin-top:44vh;display:inline-block;padding:9px 26px;border:1px solid var(--gold);border-radius:999px;color:#8a5a2b;background:rgba(255,250,246,.55);font-size:14px;letter-spacing:.3em;animation:pulse 2.2s infinite}
+.door-text .tap{margin-top:44vh;display:inline-block;padding:12px 28px;border:1px solid var(--gold);border-radius:999px;color:#8a5a2b;background:rgba(255,250,246,.55);font-size:14px;letter-spacing:.3em;animation:pulse 2.2s infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(201,154,92,.0)}50%{box-shadow:0 0 0 9px rgba(201,154,92,.18)}}
 /* ===== 主介面 ===== */
-header{position:sticky;top:0;z-index:20;text-align:center;padding:16px 12px 12px;background:linear-gradient(180deg,rgba(251,233,238,.97),rgba(251,233,238,.9));backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:20;text-align:center;padding:14px 12px 10px;background:linear-gradient(180deg,rgba(251,233,238,.97),rgba(251,233,238,.9));backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header .orn{color:var(--gold);font-size:11px;letter-spacing:.5em}
 header h1{font-family:"Noto Serif TC",serif;font-size:30px;font-weight:900;letter-spacing:.22em;color:#8a4459}
 header .sub{font-size:10px;letter-spacing:.42em;color:var(--muted)}
-main{max-width:980px;margin:0 auto;padding:14px 12px 110px}
+main{max-width:980px;margin:0 auto;padding:14px 12px 118px}
 .marble{background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(253,240,243,.9)),repeating-linear-gradient(115deg,transparent 0 46px,rgba(201,154,92,.06) 46px 47px);border:1px solid var(--line);border-radius:22px;box-shadow:0 14px 34px rgba(169,85,110,.14);padding:16px}
+.banner{display:none;background:#fdf6e9;border:1px solid var(--gold2);color:#8a5a2b;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.7;margin-bottom:12px}
+.banner.show{display:block}
+.banner button{margin-left:8px;min-height:40px;padding:8px 16px;border:1px solid var(--gold);border-radius:999px;background:#fff;color:#8a5a2b;font-weight:700;cursor:pointer}
+.search{display:flex;gap:8px;margin-bottom:10px}
+.search input{flex:1;min-height:48px;padding:12px 16px;border:1px solid var(--line);border-radius:999px;font-size:16px;background:#fff;color:var(--ink);outline:none}
+.search input:focus{border-color:var(--rose)}
+.search button{min-height:48px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--rose-deep);font-weight:700;cursor:pointer}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);font-size:14px;cursor:pointer}
+.chip{flex:0 0 auto;min-height:44px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);font-size:14px;cursor:pointer}
+.chip .n{font-size:11px;opacity:.75;margin-left:3px}
 .chip.on{background:linear-gradient(135deg,var(--rose),var(--rose-deep));color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(169,85,110,.35)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 6px 18px rgba(169,85,110,.1);cursor:pointer}
-.card .ph{aspect-ratio:3/4;background:radial-gradient(90% 90% at 50% 30%,#fff,#fbeef1);display:flex;align-items:center;justify-content:center}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 6px 18px rgba(169,85,110,.1);cursor:pointer;text-align:left;padding:0;color:inherit;width:100%}
+.card .ph{aspect-ratio:3/4;background:radial-gradient(90% 90% at 50% 30%,#fff,#fbeef1);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px}
 .card img{width:100%;height:100%;object-fit:contain}
 .card .meta{padding:8px 9px 10px;text-align:center}
 .card .name{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .cat{font-size:11px;color:var(--muted);margin-top:2px}
-.empty{text-align:center;padding:52px 18px;color:var(--muted);line-height:1.9}
+.empty{text-align:center;padding:44px 18px;color:var(--muted);line-height:1.9}
 .empty .big{font-family:"Noto Serif TC",serif;font-size:22px;color:#8a4459;letter-spacing:.15em}
-.btn{display:inline-block;padding:11px 24px;border:none;border-radius:999px;background:linear-gradient(135deg,var(--rose),var(--rose-deep));color:#fff;font-size:15px;font-weight:700;letter-spacing:.12em;cursor:pointer;box-shadow:0 8px 20px rgba(169,85,110,.35)}
+.btn{display:inline-block;min-height:48px;padding:12px 24px;border:none;border-radius:999px;background:linear-gradient(135deg,var(--rose),var(--rose-deep));color:#fff;font-size:15px;font-weight:700;letter-spacing:.1em;cursor:pointer;box-shadow:0 8px 20px rgba(169,85,110,.35)}
 .btn.ghost{background:#fff;color:var(--rose-deep);border:1px solid var(--line);box-shadow:none}
+.btn:disabled{opacity:.45;box-shadow:none}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 h2.sec{font-family:"Noto Serif TC",serif;font-size:21px;letter-spacing:.14em;color:#8a4459;margin:4px 0 12px}
 .note{font-size:13px;color:var(--muted);line-height:1.8}
 /* 穿搭 */
 .outfit-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 6px 18px rgba(169,85,110,.1)}
-.outfit-card .slot{aspect-ratio:1/.72;background:radial-gradient(90% 90% at 50% 30%,#fff,#fbeef1);border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.outfit-card .slot{aspect-ratio:1/.72;background:radial-gradient(90% 90% at 50% 30%,#fff,#fbeef1);border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center;padding:4px}
 .outfit-card .slot img{width:100%;height:100%;object-fit:contain}
-.outfit-card .slot span{font-size:11px;color:var(--muted)}
-.outfit-card .del{width:100%;margin-top:7px;border:none;background:#fbe9ee;color:var(--rose-deep);border-radius:8px;padding:6px;font-size:12px;cursor:pointer}
-.pick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-height:300px;overflow:auto;padding:2px}
-.pick{border:2px solid var(--line);border-radius:12px;background:#fff;padding:5px;cursor:pointer;text-align:center}
+.outfit-card .slot span{font-size:11px;color:var(--muted);line-height:1.5}
+.outfit-card .slot .gone{color:#b08a5a}
+.outfit-card .acts{display:flex;gap:6px;margin-top:7px}
+.outfit-card .acts button{flex:1;min-height:44px;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer}
+.outfit-card .today{background:linear-gradient(135deg,var(--rose),var(--rose-deep));color:#fff}
+.outfit-card .del{background:#fbe9ee;color:var(--rose-deep)}
+.pick-group{margin-top:14px}
+.pick-group h3{font-size:14px;color:#8a4459;letter-spacing:.08em;margin-bottom:8px}
+.pick-group h3 .n{color:var(--muted);font-weight:400;font-size:12px}
+.pick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:2px}
+.pick{border:2px solid var(--line);border-radius:12px;background:#fff;padding:5px;cursor:pointer;text-align:center;min-height:44px;color:inherit}
 .pick.on{border-color:var(--rose);box-shadow:0 0 0 3px rgba(201,123,143,.25)}
 .pick img{width:100%;aspect-ratio:1;object-fit:contain}
+.pick .ph{aspect-ratio:1;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:11px;background:#fbeef1;border-radius:8px}
 .pick div{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-input[type=date]{padding:10px 14px;border:1px solid var(--line);border-radius:12px;font-size:15px;background:#fff;color:var(--ink)}
-.plan-item{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin-top:9px;font-size:14px}
+.preview{position:sticky;bottom:86px;z-index:15;display:flex;gap:8px;align-items:stretch;background:rgba(255,250,246,.97);border:1px solid var(--line);border-radius:18px;padding:10px;margin-top:16px;box-shadow:0 12px 30px rgba(169,85,110,.22)}
+.preview .pv{flex:1;border:1px dashed var(--line);border-radius:12px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:76px;padding:4px;cursor:pointer;color:var(--muted);font-size:11px;text-align:center}
+.preview .pv img{width:100%;height:52px;object-fit:contain}
+.preview .pv.filled{border-style:solid;border-color:var(--rose);color:var(--ink)}
+.preview .save{flex:1.2}
+input[type=date],select{min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;font-size:16px;background:#fff;color:var(--ink)}
+.plan-item{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:9px;font-size:14px}
+.plan-item .thumbs{display:flex;gap:4px}
+.plan-item .thumbs img,.plan-item .thumbs span{width:38px;height:38px;object-fit:contain;background:#fbeef1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--muted);text-align:center}
+.plan-item .grow{flex:1}
+.plan-item .tag{font-size:11px;color:#fff;background:var(--rose);border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.plan-item button{min-height:44px;padding:8px 14px}
 /* 統計 */
 .stat-hero{text-align:center;padding:22px 10px;background:linear-gradient(140deg,#fbe9ee,#fff);border:1px solid var(--line);border-radius:18px}
 .stat-hero .amt{font-family:"Noto Serif TC",serif;font-size:40px;font-weight:900;color:#8a4459}
+.stat-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stat-trio div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center}
+.stat-trio b{display:block;font-size:17px;color:#8a4459}
+.stat-trio span{font-size:11px;color:var(--muted)}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
 th{color:var(--muted);font-weight:500;font-size:12px;letter-spacing:.1em}
 td.r,th.r{text-align:right}
+.bar{height:6px;border-radius:3px;background:#fbe9ee;margin-top:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--rose));border-radius:3px}
 .badge{display:inline-block;font-size:10px;color:#8a5a2b;border:1px solid var(--gold2);background:#fdf6e9;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.backup{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.backup .btn{flex:1;min-width:140px}
 /* 底部分頁 */
 nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:rgba(255,250,246,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;border:none;background:none;padding:11px 0 9px;font-size:14px;color:var(--muted);cursor:pointer;letter-spacing:.2em}
+nav button{flex:1;border:none;background:none;padding:11px 0 9px;min-height:64px;font-size:14px;color:var(--muted);cursor:pointer;letter-spacing:.2em}
 nav button .ic{display:block;font-size:20px;margin-bottom:2px}
 nav button.on{color:var(--rose-deep);font-weight:700}
 nav button.on::after{content:"";display:block;width:5px;height:5px;border-radius:50%;background:var(--rose);margin:4px auto 0}
@@ -87,12 +131,13 @@ nav button.on::after{content:"";display:block;width:5px;height:5px;border-radius
 dialog{border:none;border-radius:22px;padding:0;max-width:min(92vw,430px);width:100%;box-shadow:0 24px 60px rgba(90,40,55,.35)}
 dialog::backdrop{background:rgba(91,58,68,.45)}
 .dlg{padding:20px;text-align:center}.dlg img{max-width:100%;max-height:52vh;object-fit:contain}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#8a4459;color:#fff;padding:10px 22px;border-radius:999px;font-size:14px;z-index:60;opacity:0;pointer-events:none;transition:opacity .3s}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#8a4459;color:#fff;padding:12px 24px;border-radius:999px;font-size:14px;z-index:60;opacity:0;pointer-events:none;transition:opacity .3s;max-width:92vw;text-align:center}
 .toast.show{opacity:1}
-@media(min-width:760px){.grid{gap:14px}.card .name{font-size:15px}}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:18px 12px 4px;line-height:1.8}
+@media(min-width:760px){.grid{gap:14px}.card .name{font-size:15px}.pick-grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
-<body>
+<body data-app-version="2">
 <div id="door" role="button" aria-label="點一下打開衣櫥">
   <div class="panel l"></div><div class="panel r"></div>
   <div class="handle l"></div><div class="handle r"></div><div class="glow"></div>
@@ -111,15 +156,21 @@ dialog::backdrop{background:rgba(91,58,68,.45)}
 </header>
 
 <main>
+  <div class="banner" id="banner" role="alert"></div>
+
   <!-- 衣櫥 -->
   <section id="tab-wardrobe">
     <div class="marble">
       <div class="row"><h2 class="sec">我的衣櫥</h2><span class="note" id="count"></span></div>
+      <div class="search">
+        <input id="search" type="search" placeholder="搜尋衣服名稱或分類" aria-label="搜尋衣服">
+        <button id="search-clear" class="hidden">清除</button>
+      </div>
       <div class="chips" id="chips"></div>
       <div class="grid" id="grid"></div>
       <div class="empty hidden" id="empty">
-        <div class="big">衣櫥還空著</div>
-        <p>把衣服照片或購物訂單截圖傳給助理，<br>確認清單後就會去背整合進來，<br>任何人打開這個網址都同步看得到。</p>
+        <div class="big" id="empty-title">衣櫥還空著</div>
+        <p id="empty-text">把衣服照片或購物訂單截圖傳給助理，<br>確認清單後就會去背整合進來，<br>任何人打開這個網址都同步看得到。</p>
       </div>
     </div>
   </section>
@@ -127,24 +178,23 @@ dialog::backdrop{background:rgba(91,58,68,.45)}
   <!-- 穿搭 -->
   <section id="tab-outfit" class="hidden">
     <div class="marble">
-      <h2 class="sec">我的穿搭</h2>
+      <div class="row"><h2 class="sec">我的穿搭</h2><span class="note" id="outfit-count"></span></div>
       <div class="grid" id="outfits"></div>
       <div class="empty hidden" id="outfit-empty"><div class="big">還沒有穿搭</div><p>在下方選上衣、下衣、鞋子，<br>選好直接儲存，不用取名。</p></div>
       <h2 class="sec" style="margin-top:22px">搭配新穿搭</h2>
-      <p class="note">上衣（吊帶／薄外套／外套／厚外套／厚長袖／薄長袖／短袖／洋裝）</p>
-      <div class="pick-grid" id="pick-top"></div>
-      <p class="note" style="margin-top:12px">下衣（裙子／長裙／短褲／短裙／長褲）</p>
-      <div class="pick-grid" id="pick-bottom"></div>
-      <p class="note" style="margin-top:12px">鞋子</p>
-      <div class="pick-grid" id="pick-shoes"></div>
-      <div style="text-align:center;margin-top:16px"><button class="btn" id="save-outfit">儲存這套穿搭</button></div>
-      <p class="note" style="margin-top:10px;text-align:center">穿搭存在你自己的瀏覽器；衣服本身以這個 GitHub 為準同步。</p>
+      <div id="picks"></div>
+      <div class="preview" id="preview"></div>
+      <p class="note" style="margin-top:10px;text-align:center">穿搭存在你自己的瀏覽器；衣服更新、換圖片都不會讓你的穿搭消失。</p>
     </div>
     <div class="marble" style="margin-top:14px">
       <h2 class="sec">每日穿搭計畫</h2>
-      <div class="row">
-        <input type="date" id="plan-date">
-        <select id="plan-outfit" style="padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:15px;max-width:46%"></select>
+      <div class="row" style="justify-content:flex-start">
+        <input type="date" id="plan-date" aria-label="計畫日期">
+        <button class="btn ghost" id="plan-today">今天</button>
+        <button class="btn ghost" id="plan-tomorrow">明天</button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <select id="plan-outfit" aria-label="選擇穿搭" style="flex:1;min-width:150px"></select>
         <button class="btn" id="save-plan">排入計畫</button>
       </div>
       <div id="plans"></div>
@@ -159,6 +209,11 @@ dialog::backdrop{background:rgba(91,58,68,.45)}
         <div class="note">買衣服總花費</div>
         <div class="amt" id="total">NT$ 0</div>
         <div class="note" id="total-note"></div>
+        <div class="stat-trio">
+          <div><b id="stat-count">0</b><span>總件數</span></div>
+          <div><b id="stat-avg">—</b><span>平均一件</span></div>
+          <div><b id="stat-max">—</b><span>最貴一件</span></div>
+        </div>
       </div>
       <h2 class="sec" style="margin-top:20px">各類件數與花費</h2>
       <table><thead><tr><th>分類</th><th class="r">件數</th><th class="r">花費</th></tr></thead><tbody id="cat-rows"></tbody></table>
@@ -166,7 +221,18 @@ dialog::backdrop{background:rgba(91,58,68,.45)}
       <table><thead><tr><th>名稱</th><th>分類</th><th class="r">價格</th></tr></thead><tbody id="price-rows"></tbody></table>
       <p class="note" style="margin-top:12px">沒填價格的留空不猜；標「約價」的是訂單截圖上的約略價格，不是實際付款金額。</p>
     </div>
+    <div class="marble" style="margin-top:14px">
+      <h2 class="sec">我的紀錄備份</h2>
+      <p class="note">你的穿搭、每日計畫和設定存在這台裝置的瀏覽器裡。衣服在 GitHub 更新（新增、換圖片、刪除）<b>不會</b>清掉這些紀錄。想換手機或多一份保險，可以匯出備份檔，之後再匯入還原。</p>
+      <div class="backup">
+        <button class="btn" id="export-btn">匯出備份</button>
+        <button class="btn ghost" id="import-btn">匯入備份</button>
+        <input type="file" id="import-file" accept="application/json,.json" class="hidden">
+      </div>
+      <p class="note" id="record-note" style="margin-top:10px"></p>
+    </div>
   </section>
+  <footer>電子衣櫥 · 紀錄保護 v2<br>衣服公開同步於 GitHub；穿搭與計畫只存在你自己的瀏覽器</footer>
 </main>
 
 <nav>
@@ -179,105 +245,547 @@ dialog::backdrop{background:rgba(91,58,68,.45)}
   <img id="dlg-img" alt="">
   <h2 class="sec" id="dlg-name" style="margin-top:12px"></h2>
   <p class="note" id="dlg-cat"></p>
-  <div style="margin-top:16px"><button class="btn ghost" onclick="document.getElementById('dlg').close()">關閉</button></div>
+  <div style="margin-top:16px"><button class="btn ghost" id="dlg-close">關閉</button></div>
 </div></dialog>
 <div class="toast" id="toast"></div>
 
+<script id="wardrobe-core">
+"use strict";
+/* ===== 核心邏輯（可獨立測試；不碰 DOM）=====
+   紀錄保護原則：
+   - localStorage key 永遠固定：ew-outfits / ew-plans / ew-settings / ew-meta，不改名。
+   - 結構版本化：舊版（v1）紀錄自動遷移升級，絕不清空；遷移前先備份到 ew-backup-v1。
+   - 穿搭以衣服 id 參照＋名稱快照；衣服換圖片（id 不變）穿搭自動跟上新圖，
+     衣服被刪時顯示「已移除」與原名稱，整套穿搭與計畫保留、不閃退。
+   - 壞掉的 JSON 不丟棄：原文隔離保存到 ew-quarantine，畫面顯示可理解訊息。 */
+var EW = (function () {
+  var CATS = ["吊帶","薄外套","外套","厚外套","厚長袖","薄長袖","短袖","裙子","長裙","洋裝","短褲","短裙","長褲","鞋子"];
+  var TOPS = ["吊帶","薄外套","外套","厚外套","厚長袖","薄長袖","短袖","洋裝"];
+  var BOTTOMS = ["裙子","長裙","短褲","短裙","長褲"];
+  var SLOTS = ["top","bottom","shoes"];
+  var KEYS = { outfits:"ew-outfits", plans:"ew-plans", settings:"ew-settings", meta:"ew-meta",
+               backupV1:"ew-backup-v1", quarantine:"ew-quarantine", cache:"ew-wardrobe-cache" };
+  var SCHEMA = 2;
+
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function money(n){return "NT$ "+Number(n||0).toLocaleString("zh-TW");}
+  function isPriced(it){return it && it.price!=null && it.price!=="" && isFinite(Number(it.price));}
+  function uid(prefix,seed){return prefix+"-"+Date.now().toString(36)+"-"+Math.floor(Math.random()*1e6).toString(36)+(seed?"-"+seed:"");}
+
+  /* 安全讀取：壞 JSON 時隔離保存原文、回傳 fallback，絕不覆寫原 key */
+  function safeParse(storage,key,fallback){
+    var raw=null;
+    try{ raw=storage.getItem(key); }catch(e){ return {value:fallback,corrupt:false,missing:true}; }
+    if(raw==null||raw==="") return {value:fallback,corrupt:false,missing:true};
+    try{ var v=JSON.parse(raw); return {value:(v==null?fallback:v),corrupt:false,missing:false}; }
+    catch(e){
+      try{
+        var q={}; try{ q=JSON.parse(storage.getItem(KEYS.quarantine)||"{}")||{}; }catch(_){ q={}; }
+        if(!q[key]){ q[key]={raw:String(raw).slice(0,200000),at:new Date().toISOString()};
+          storage.setItem(KEYS.quarantine,JSON.stringify(q)); }
+      }catch(_){}
+      return {value:fallback,corrupt:true,missing:false};
+    }
+  }
+  function safeSave(storage,key,value){
+    try{ storage.setItem(key,JSON.stringify(value)); return true; }
+    catch(e){ return false; }
+  }
+
+  /* v1 穿搭：[{top,bottom,shoes}]（id 可能是數字或字串）
+     v2 穿搭：[{oid,top,bottom,shoes,names:{top,bottom,shoes},createdAt,...未知欄位保留}] */
+  function normalizeOutfit(o,i,itemsById){
+    if(!o||typeof o!=="object") return null;
+    var out={}; for(var k in o) out[k]=o[k];
+    SLOTS.forEach(function(s){ out[s]=(o[s]==null||o[s]==="")?null:String(o[s]); });
+    if(!out.oid) out.oid="outfit-legacy-"+i;
+    if(!out.names||typeof out.names!=="object") out.names={};
+    SLOTS.forEach(function(s){
+      if(out[s]&&!out.names[s]&&itemsById&&itemsById[out[s]]) out.names[s]=itemsById[out[s]].name;
+    });
+    if(!out.createdAt) out.createdAt=null;
+    return out;
+  }
+  /* v1 計畫：[{date,outfit:索引}]；v2：[{date,oid,label?}]。
+     索引在遷移當下對照舊穿搭順序換成 oid；對不到就保留 label，不丟棄。 */
+  function normalizePlan(p,outfits){
+    if(!p||typeof p!=="object"||!p.date) return null;
+    var out={}; for(var k in p) out[k]=p[k];
+    out.date=String(p.date);
+    if(!out.oid){
+      var idx=(typeof p.outfit==="number")?p.outfit:parseInt(p.outfit,10);
+      if(isFinite(idx)&&outfits[idx]) out.oid=outfits[idx].oid;
+      else { out.oid=null; if(!out.label) out.label="原本第 "+(isFinite(idx)?idx+1:"?")+" 套穿搭"; }
+    }
+    delete out.outfit;
+    return out;
+  }
+  function normalizeSettings(s){
+    var out={}; if(s&&typeof s==="object"){ for(var k in s) out[k]=s[k]; }
+    if(["wardrobe","outfit","stats"].indexOf(out.tab)<0) out.tab="wardrobe";
+    if(typeof out.filter!=="string") out.filter="全部";
+    if(typeof out.search!=="string") out.search="";
+    return out;
+  }
+
+  /* 載入＋遷移。回傳 {outfits,plans,settings,notices[],migrated}
+     保證：任何情況下都不清空既有紀錄；寫回失敗也不影響本次使用。 */
+  function loadRecords(storage,items){
+    var notices=[];
+    var itemsById={}; (items||[]).forEach(function(it){ if(it&&it.id!=null) itemsById[String(it.id)]=it; });
+    var meta=safeParse(storage,KEYS.meta,null);
+    var schema=(meta.value&&meta.value.schema)||1;
+    var rawOutfits=safeParse(storage,KEYS.outfits,[]);
+    var rawPlans=safeParse(storage,KEYS.plans,[]);
+    var rawSettings=safeParse(storage,KEYS.settings,{});
+    if(rawOutfits.corrupt) notices.push("穿搭紀錄格式異常，已保留原始資料並隔離保存，請用備份匯入還原。");
+    if(rawPlans.corrupt) notices.push("每日計畫格式異常，已保留原始資料並隔離保存，請用備份匯入還原。");
+    if(rawSettings.corrupt) notices.push("個人設定格式異常，已改用預設值，你的穿搭與計畫不受影響。");
+    var outfits=(Array.isArray(rawOutfits.value)?rawOutfits.value:[])
+      .map(function(o,i){return normalizeOutfit(o,i,itemsById);}).filter(Boolean);
+    var plans=(Array.isArray(rawPlans.value)?rawPlans.value:[])
+      .map(function(p){return normalizePlan(p,outfits);}).filter(Boolean);
+    var settings=normalizeSettings(rawSettings.value);
+    var migrated=false;
+    if(schema<SCHEMA&&(!rawOutfits.missing||!rawPlans.missing)){
+      migrated=true;
+      try{ if(!storage.getItem(KEYS.backupV1)){
+        storage.setItem(KEYS.backupV1,JSON.stringify({
+          at:new Date().toISOString(),
+          outfits:storage.getItem(KEYS.outfits),plans:storage.getItem(KEYS.plans)}));
+      }}catch(e){}
+    }
+    /* 只有在原資料可解析時才寫回遷移結果；壞掉的 key 保持原樣不覆寫 */
+    if(!rawOutfits.corrupt) safeSave(storage,KEYS.outfits,outfits);
+    if(!rawPlans.corrupt) safeSave(storage,KEYS.plans,plans);
+    if(!rawSettings.corrupt) safeSave(storage,KEYS.settings,settings);
+    safeSave(storage,KEYS.meta,{schema:SCHEMA,updatedAt:new Date().toISOString()});
+    return {outfits:outfits,plans:plans,settings:settings,notices:notices,migrated:migrated};
+  }
+  function saveRecords(storage,rec){
+    var ok=true;
+    ok=safeSave(storage,KEYS.outfits,rec.outfits)&&ok;
+    ok=safeSave(storage,KEYS.plans,rec.plans)&&ok;
+    ok=safeSave(storage,KEYS.settings,rec.settings)&&ok;
+    return ok;
+  }
+
+  /* 穿搭參照解析：衣服還在→用最新圖片/名稱；被刪→gone:true＋快照名稱；未選→empty */
+  function resolveSlot(outfit,slot,itemsById){
+    var id=outfit?outfit[slot]:null;
+    if(id==null||id==="") return {state:"empty",id:null,name:null,image:null};
+    var it=itemsById[String(id)];
+    if(it) return {state:"ok",id:String(id),name:it.name||"",image:it.image||null,category:it.category||""};
+    var snap=(outfit.names&&outfit.names[slot])||null;
+    return {state:"gone",id:String(id),name:snap,image:null};
+  }
+  function resolveOutfit(outfit,items){
+    var byId={}; (items||[]).forEach(function(it){ if(it&&it.id!=null) byId[String(it.id)]=it; });
+    return {oid:outfit.oid,top:resolveSlot(outfit,"top",byId),
+            bottom:resolveSlot(outfit,"bottom",byId),shoes:resolveSlot(outfit,"shoes",byId)};
+  }
+  function makeOutfit(sel,items){
+    var byId={}; (items||[]).forEach(function(it){ if(it&&it.id!=null) byId[String(it.id)]=it; });
+    var o={oid:uid("outfit"),createdAt:new Date().toISOString(),names:{}};
+    SLOTS.forEach(function(s){
+      o[s]=(sel&&sel[s]!=null&&sel[s]!=="")?String(sel[s]):null;
+      o.names[s]=(o[s]&&byId[o[s]])?(byId[o[s]].name||null):null;
+    });
+    return o;
+  }
+
+  function filterItems(items,filter,search){
+    var q=String(search||"").trim().toLowerCase();
+    return (items||[]).filter(function(it){
+      if(!it) return false;
+      if(filter&&filter!=="全部"&&it.category!==filter) return false;
+      if(q&&String(it.name||"").toLowerCase().indexOf(q)<0&&
+            String(it.category||"").toLowerCase().indexOf(q)<0) return false;
+      return true;
+    });
+  }
+  function computeStats(items){
+    items=items||[];
+    var priced=items.filter(isPriced);
+    var total=priced.reduce(function(s,i){return s+Number(i.price);},0);
+    var max=priced.length?Math.max.apply(null,priced.map(function(i){return Number(i.price);})):null;
+    var byCat=CATS.map(function(c){
+      var list=items.filter(function(i){return i.category===c;});
+      var cp=list.filter(isPriced);
+      return {category:c,count:list.length,
+              sum:cp.length?cp.reduce(function(s,i){return s+Number(i.price);},0):null};
+    });
+    var sorted=items.slice().sort(function(a,b){
+      return (isPriced(b)?Number(b.price):-1)-(isPriced(a)?Number(a.price):-1);});
+    return {count:items.length,pricedCount:priced.length,unpricedCount:items.length-priced.length,
+            total:total,avg:priced.length?Math.round(total/priced.length):null,max:max,
+            byCat:byCat,sorted:sorted};
+  }
+
+  function exportBackup(rec){
+    return {app:"electronic-wardrobe",schema:SCHEMA,exportedAt:new Date().toISOString(),
+            outfits:rec.outfits,plans:rec.plans,settings:rec.settings};
+  }
+  /* 匯入：驗證＋合併（以 oid 去重；計畫以 date+oid 去重），不覆蓋刪除既有紀錄 */
+  function importBackup(rec,data,items){
+    if(!data||typeof data!=="object") return {ok:false,error:"備份檔格式不對"};
+    if(data.app&&data.app!=="electronic-wardrobe") return {ok:false,error:"這不是電子衣櫥的備份檔"};
+    if(!Array.isArray(data.outfits)&&!Array.isArray(data.plans))
+      return {ok:false,error:"備份檔裡沒有穿搭或計畫"};
+    var itemsById={}; (items||[]).forEach(function(it){ if(it&&it.id!=null) itemsById[String(it.id)]=it; });
+    var seen={}; rec.outfits.forEach(function(o){ seen[o.oid]=true; });
+    var addedO=0;
+    (Array.isArray(data.outfits)?data.outfits:[]).forEach(function(o,i){
+      var n=normalizeOutfit(o,i,itemsById); if(!n) return;
+      if(seen[n.oid]) n.oid=uid("outfit","imp");
+      seen[n.oid]=true; rec.outfits.push(n); addedO++;
+    });
+    var seenP={}; rec.plans.forEach(function(p){ seenP[p.date+"|"+(p.oid||p.label||"")]=true; });
+    var addedP=0;
+    (Array.isArray(data.plans)?data.plans:[]).forEach(function(p){
+      var n=normalizePlan(p,rec.outfits); if(!n) return;
+      var key=n.date+"|"+(n.oid||n.label||"");
+      if(seenP[key]) return;
+      seenP[key]=true; rec.plans.push(n); addedP++;
+    });
+    if(data.settings&&typeof data.settings==="object"&&!rec.settings._touched)
+      rec.settings=normalizeSettings(data.settings);
+    return {ok:true,addedOutfits:addedO,addedPlans:addedP};
+  }
+
+  /* 衣服資料驗證：壞資料不讓整頁閃退，逐件過濾 */
+  function sanitizeItems(data){
+    if(!data||typeof data!=="object"||!Array.isArray(data.items)) return null;
+    return data.items.filter(function(it){
+      return it&&typeof it==="object"&&it.id!=null&&typeof it.name==="string";
+    }).map(function(it){
+      return {id:String(it.id),name:it.name,
+              category:CATS.indexOf(it.category)>=0?it.category:(it.category||"未分類"),
+              price:isPriced(it)?Number(it.price):null,
+              approx:!!it.approx,
+              image:(typeof it.image==="string"&&it.image.indexOf("data:image/")===0)?it.image:null};
+    });
+  }
+
+  return {CATS:CATS,TOPS:TOPS,BOTTOMS:BOTTOMS,SLOTS:SLOTS,KEYS:KEYS,SCHEMA:SCHEMA,
+          esc:esc,money:money,isPriced:isPriced,uid:uid,
+          safeParse:safeParse,safeSave:safeSave,
+          normalizeOutfit:normalizeOutfit,normalizePlan:normalizePlan,normalizeSettings:normalizeSettings,
+          loadRecords:loadRecords,saveRecords:saveRecords,
+          resolveSlot:resolveSlot,resolveOutfit:resolveOutfit,makeOutfit:makeOutfit,
+          filterItems:filterItems,computeStats:computeStats,
+          exportBackup:exportBackup,importBackup:importBackup,sanitizeItems:sanitizeItems};
+})();
+if(typeof module!=="undefined"&&module.exports) module.exports=EW;
+</script>
+
 <script>
-const CATS=["吊帶","薄外套","外套","厚外套","厚長袖","薄長袖","短袖","裙子","長裙","洋裝","短褲","短裙","長褲","鞋子"];
-const TOPS=["吊帶","薄外套","外套","厚外套","厚長袖","薄長袖","短袖","洋裝"];
-const BOTTOMS=["裙子","長裙","短褲","短裙","長褲"];
-let items=[],filter="全部",sel={top:null,bottom:null,shoes:null};
-const $=id=>document.getElementById(id);
-const money=n=>"NT$ "+Number(n).toLocaleString("zh-TW");
-function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
-/* 開場門 */
-$("door").addEventListener("click",()=>{const d=$("door");d.classList.add("open");setTimeout(()=>d.remove(),1500)},{once:true});
-/* 分頁 */
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
-  ["wardrobe","outfit","stats"].forEach(t=>$("tab-"+t).classList.toggle("hidden",t!==b.dataset.tab));
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var esc=EW.esc, money=EW.money;
+var items=[], rec=null, sel={top:null,bottom:null,shoes:null}, dataState="loading";
+var storage;
+try{ storage=window.localStorage; storage.getItem(EW.KEYS.meta); }
+catch(e){ storage={_m:{},getItem:function(k){return k in this._m?this._m[k]:null;},
+  setItem:function(k,v){this._m[k]=String(v);},removeItem:function(k){delete this._m[k];}}; }
+
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");
+  clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show");},2400);}
+function banner(msg,retry){
+  var b=$("banner");
+  if(!msg){b.className="banner";b.innerHTML="";return;}
+  b.className="banner show";
+  b.innerHTML=esc(msg)+(retry?' <button id="banner-retry">重新載入衣服</button>':"");
+  if(retry) $("banner-retry").onclick=function(){loadData(true);};
+}
+function persist(){ if(rec&&!EW.saveRecords(storage,rec)) toast("紀錄儲存空間不足，請先匯出備份"); }
+
+/* 開場門：點一下打開；也記住不用每次都等動畫 */
+$("door").addEventListener("click",function(){
+  var d=$("door"); d.classList.add("open");
+  setTimeout(function(){ if(d.parentNode) d.remove(); },1500);
+},{once:true});
+
+/* 分頁（記住上次分頁，屬於個人設定的一部分） */
+function showTab(tab,saveIt){
+  document.querySelectorAll("nav button").forEach(function(x){
+    x.classList.toggle("on",x.dataset.tab===tab);});
+  ["wardrobe","outfit","stats"].forEach(function(t){
+    $("tab-"+t).classList.toggle("hidden",t!==tab);});
+  if(rec){ rec.settings.tab=tab; rec.settings._touched=true; if(saveIt!==false) persist(); }
   window.scrollTo({top:0});
-});
-function imgSrc(it){return it.image||""}
+}
+document.querySelectorAll("nav button").forEach(function(b){
+  b.onclick=function(){showTab(b.dataset.tab);};});
+
+/* ===== 衣櫥 ===== */
 function renderChips(){
-  $("chips").innerHTML=["全部",...CATS].map(c=>`<button class="chip ${c===filter?"on":""}" data-c="${c}">${c}</button>`).join("");
-  document.querySelectorAll(".chip").forEach(ch=>ch.onclick=()=>{filter=ch.dataset.c;renderChips();renderGrid()});
+  var counts={}; items.forEach(function(i){counts[i.category]=(counts[i.category]||0)+1;});
+  var cur=rec?rec.settings.filter:"全部";
+  $("chips").innerHTML=["全部"].concat(EW.CATS).map(function(c){
+    var n=c==="全部"?items.length:(counts[c]||0);
+    return '<button class="chip'+(c===cur?" on":"")+'" data-c="'+esc(c)+'">'+esc(c)+
+           '<span class="n">'+n+'</span></button>';}).join("");
+  document.querySelectorAll(".chip").forEach(function(ch){
+    ch.onclick=function(){ rec.settings.filter=ch.dataset.c; rec.settings._touched=true;
+      persist(); renderChips(); renderGrid(); };});
 }
 function renderGrid(){
-  const list=filter==="全部"?items:items.filter(i=>i.category===filter);
-  $("count").textContent="共 "+items.length+" 件";
-  $("empty").classList.toggle("hidden",list.length>0);
-  $("grid").innerHTML=list.map(i=>`<div class="card" data-id="${i.id}"><div class="ph">${i.image?`<img src="${imgSrc(i)}" alt="${i.name}">`:"<span class='note'>無照片</span>"}</div><div class="meta"><div class="name">${i.name}</div><div class="cat">${i.category}</div></div></div>`).join("");
-  document.querySelectorAll(".card").forEach(c=>c.onclick=()=>{
-    const it=items.find(x=>String(x.id)===c.dataset.id);if(!it)return;
-    $("dlg-img").src=imgSrc(it);$("dlg-name").textContent=it.name;$("dlg-cat").textContent=it.category;
-    $("dlg").showModal();
-  });
+  var f=rec?rec.settings.filter:"全部", q=rec?rec.settings.search:"";
+  var list=EW.filterItems(items,f,q);
+  $("count").textContent="共 "+items.length+" 件"+(list.length!==items.length?"，顯示 "+list.length+" 件":"");
+  var empty=$("empty");
+  empty.classList.toggle("hidden",list.length>0);
+  if(!list.length){
+    if(items.length){ $("empty-title").textContent="找不到符合的衣服";
+      $("empty-text").innerHTML="換個分類或清除搜尋看看。"; }
+    else if(dataState==="error"){ $("empty-title").textContent="衣服資料暫時載入不到";
+      $("empty-text").innerHTML="你的穿搭與計畫紀錄都還在，<br>網路恢復後重新整理就會同步。"; }
+    else { $("empty-title").textContent="衣櫥還空著";
+      $("empty-text").innerHTML="把衣服照片或購物訂單截圖傳給助理，<br>確認清單後就會去背整合進來，<br>任何人打開這個網址都同步看得到。"; }
+  }
+  $("grid").innerHTML=list.map(function(i){
+    return '<button class="card" data-id="'+esc(i.id)+'"><span class="ph">'+
+      (i.image?'<img src="'+i.image+'" alt="'+esc(i.name)+'" loading="lazy">':"無照片")+
+      '</span><span class="meta" style="display:block"><span class="name" style="display:block">'+
+      esc(i.name)+'</span><span class="cat" style="display:block">'+esc(i.category)+
+      "</span></span></button>";}).join("");
+  document.querySelectorAll(".card").forEach(function(c){
+    c.onclick=function(){
+      var it=items.find(function(x){return String(x.id)===c.dataset.id;}); if(!it) return;
+      var img=$("dlg-img");
+      img.style.display=it.image?"":"none"; if(it.image) img.src=it.image; img.alt=it.name;
+      $("dlg-name").textContent=it.name; $("dlg-cat").textContent=it.category;
+      if($("dlg").showModal) $("dlg").showModal();
+    };});
 }
-/* 穿搭（localStorage） */
-const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
-const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-function outfitHTML(o,idx){
-  const slot=id=>{const it=items.find(x=>String(x.id)===String(id));
-    return `<div class="slot">${it&&it.image?`<img src="${imgSrc(it)}" alt="${it.name}">`:`<span>${it?it.name:"未選"}</span>`}</div>`};
-  return `<div class="outfit-card">${slot(o.top)}${slot(o.bottom)}${slot(o.shoes)}<button class="del" data-del="${idx}">刪除這套</button></div>`;
+$("dlg-close").onclick=function(){$("dlg").close();};
+$("search").addEventListener("input",function(){
+  rec.settings.search=this.value; rec.settings._touched=true; persist();
+  $("search-clear").classList.toggle("hidden",!this.value); renderGrid();});
+$("search-clear").onclick=function(){
+  $("search").value=""; rec.settings.search=""; persist();
+  $("search-clear").classList.add("hidden"); renderGrid();};
+
+/* ===== 穿搭 ===== */
+function slotHTML(r,label){
+  if(r.state==="ok") return '<div class="slot">'+(r.image?
+    '<img src="'+r.image+'" alt="'+esc(r.name)+'">':'<span>'+esc(r.name)+"</span>")+"</div>";
+  if(r.state==="gone") return '<div class="slot"><span class="gone">'+
+    esc(r.name||label)+"<br>（已移除）</span></div>";
+  return '<div class="slot"><span>'+label+"未選</span></div>";
 }
 function renderOutfits(){
-  const outfits=load("ew-outfits",[]);
+  var outfits=rec.outfits;
+  $("outfit-count").textContent=outfits.length?"共 "+outfits.length+" 套":"";
   $("outfit-empty").classList.toggle("hidden",outfits.length>0);
-  $("outfits").innerHTML=outfits.map(outfitHTML).join("");
-  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{
-    const o=load("ew-outfits",[]);o.splice(+b.dataset.del,1);save("ew-outfits",o);renderOutfits();renderPlans();toast("已刪除");
-  });
-  $("plan-outfit").innerHTML=outfits.map((o,i)=>`<option value="${i}">第 ${i+1} 套穿搭</option>`).join("")||'<option value="">先儲存一套穿搭</option>';
+  $("outfits").innerHTML=outfits.map(function(o){
+    var r=EW.resolveOutfit(o,items);
+    return '<div class="outfit-card">'+slotHTML(r.top,"上衣")+slotHTML(r.bottom,"下衣")+
+      slotHTML(r.shoes,"鞋子")+
+      '<div class="acts"><button class="today" data-today="'+esc(o.oid)+'">排今天</button>'+
+      '<button class="del" data-del="'+esc(o.oid)+'">刪除</button></div></div>';}).join("");
+  document.querySelectorAll("[data-del]").forEach(function(b){
+    b.onclick=function(){
+      rec.outfits=rec.outfits.filter(function(o){return o.oid!==b.dataset.del;});
+      persist(); renderOutfits(); renderPlans(); toast("已刪除這套（計畫保留）");};});
+  document.querySelectorAll("[data-today]").forEach(function(b){
+    b.onclick=function(){ addPlan(todayStr(),b.dataset.today); };});
+  $("plan-outfit").innerHTML=outfits.length?outfits.map(function(o,i){
+    var r=EW.resolveOutfit(o,items);
+    var names=[r.top,r.bottom,r.shoes].map(function(s){
+      return s.state==="empty"?null:(s.name||"已移除");}).filter(Boolean).join("＋");
+    return '<option value="'+esc(o.oid)+'">第 '+(i+1)+" 套"+(names?"："+esc(names):"")+"</option>";
+  }).join(""):'<option value="">先儲存一套穿搭</option>';
+  $("record-note").textContent="目前紀錄："+rec.outfits.length+" 套穿搭、"+
+    rec.plans.length+" 筆每日計畫（存在這台裝置）";
 }
+var PICK_GROUPS=[
+  {key:"top",label:"上衣",cats:EW.TOPS},
+  {key:"bottom",label:"下衣",cats:EW.BOTTOMS},
+  {key:"shoes",label:"鞋子",cats:["鞋子"]}];
 function renderPicks(){
-  const mk=(el,cats,key)=>{
-    const list=items.filter(i=>cats.includes(i.category));
-    $(el).innerHTML=list.length?list.map(i=>`<div class="pick ${String(sel[key])===String(i.id)?"on":""}" data-k="${key}" data-id="${i.id}">${i.image?`<img src="${imgSrc(i)}" alt="${i.name}">`:""}<div>${i.name}</div></div>`).join(""):'<p class="note">這一類還沒有衣服</p>';
-  };
-  mk("pick-top",TOPS,"top");mk("pick-bottom",BOTTOMS,"bottom");mk("pick-shoes",["鞋子"],"shoes");
-  document.querySelectorAll(".pick").forEach(p=>p.onclick=()=>{
-    sel[p.dataset.k]=String(sel[p.dataset.k])===p.dataset.id?null:p.dataset.id;renderPicks();
-  });
-}
-$("save-outfit").onclick=()=>{
-  if(!sel.top&&!sel.bottom&&!sel.shoes){toast("先選至少一件");return}
-  const o=load("ew-outfits",[]);o.push({...sel});save("ew-outfits",o);
-  sel={top:null,bottom:null,shoes:null};renderPicks();renderOutfits();toast("穿搭已儲存");
-};
-/* 每日計畫 */
-function renderPlans(){
-  const plans=load("ew-plans",[]).sort((a,b)=>a.date<b.date?-1:1);
-  $("plans").innerHTML=plans.length?plans.map((p,i)=>`<div class="plan-item"><span>${p.date}　第 ${p.outfit+1} 套穿搭</span><button class="btn ghost" style="padding:6px 14px" data-plan="${i}">刪除</button></div>`).join(""):'<p class="note" style="margin-top:10px">還沒有排計畫</p>';
-  document.querySelectorAll("[data-plan]").forEach(b=>b.onclick=()=>{
-    const p=load("ew-plans",[]).sort((a,b)=>a.date<b.date?-1:1);p.splice(+b.dataset.plan,1);save("ew-plans",p);renderPlans();
-  });
-}
-$("save-plan").onclick=()=>{
-  const d=$("plan-date").value,v=$("plan-outfit").value;
-  if(!d||v===""){toast("選日期和穿搭");return}
-  const p=load("ew-plans",[]);p.push({date:d,outfit:+v});save("ew-plans",p);renderPlans();toast("已排入計畫");
-};
-/* 統計 */
-function renderStats(){
-  const priced=items.filter(i=>i.price!=null&&i.price!=="");
-  const total=priced.reduce((s,i)=>s+Number(i.price),0);
-  $("total").textContent=money(total);
-  $("total-note").textContent=`共 ${items.length} 件，其中 ${priced.length} 件有價格${items.length-priced.length?`，${items.length-priced.length} 件未填（留空不猜）`:""}`;
-  $("cat-rows").innerHTML=CATS.map(c=>{
-    const list=items.filter(i=>i.category===c);
-    const sum=list.filter(i=>i.price!=null&&i.price!=="").reduce((s,i)=>s+Number(i.price),0);
-    return `<tr><td>${c}</td><td class="r">${list.length}</td><td class="r">${list.some(i=>i.price!=null&&i.price!=="")?money(sum):"—"}</td></tr>`;
+  $("picks").innerHTML=PICK_GROUPS.map(function(g){
+    var byCat=g.cats.map(function(c){
+      var list=items.filter(function(i){return i.category===c;});
+      if(!list.length) return "";
+      return '<div class="pick-group"><h3>'+esc(c)+' <span class="n">'+list.length+' 件</span></h3>'+
+        '<div class="pick-grid">'+list.map(function(i){
+          return '<button class="pick'+(String(sel[g.key])===String(i.id)?" on":"")+
+            '" data-k="'+g.key+'" data-id="'+esc(i.id)+'">'+
+            (i.image?'<img src="'+i.image+'" alt="'+esc(i.name)+'" loading="lazy">':
+                     '<span class="ph">無照片</span>')+
+            "<div>"+esc(i.name)+"</div></button>";}).join("")+"</div></div>";
+    }).join("");
+    return '<div class="pick-group"><h3 style="font-size:16px">'+g.label+"</h3>"+
+      (byCat||'<p class="note">這一類還沒有衣服</p>')+"</div>";
   }).join("");
-  const sorted=[...items].sort((a,b)=>(b.price??-1)-(a.price??-1));
-  $("price-rows").innerHTML=sorted.length?sorted.map(i=>`<tr><td>${i.name}${i.approx?'<span class="badge">約價</span>':""}</td><td>${i.category}</td><td class="r">${i.price!=null&&i.price!==""?money(i.price):"—"}</td></tr>`).join(""):'<tr><td colspan="3" class="note">還沒有衣服</td></tr>';
+  document.querySelectorAll(".pick").forEach(function(p){
+    p.onclick=function(){
+      sel[p.dataset.k]=String(sel[p.dataset.k])===p.dataset.id?null:p.dataset.id;
+      renderPicks(); renderPreview();};});
 }
-/* 載入公開資料（GitHub 為唯一來源） */
-fetch("data/wardrobe.json?v="+Date.now()).then(r=>r.json()).then(d=>{
-  items=d.items||[];renderChips();renderGrid();renderPicks();renderOutfits();renderPlans();renderStats();
-}).catch(()=>{renderChips();renderGrid();renderPicks();renderOutfits();renderPlans();renderStats();toast("資料載入失敗，請重新整理")});
+function renderPreview(){
+  var labels={top:"上衣",bottom:"下衣",shoes:"鞋子"};
+  $("preview").innerHTML=EW.SLOTS.map(function(s){
+    var it=sel[s]?items.find(function(x){return String(x.id)===String(sel[s]);}):null;
+    return '<button class="pv'+(it?" filled":"")+'" data-clear="'+s+'">'+
+      (it?(it.image?'<img src="'+it.image+'" alt="">':"")+esc(it.name)
+         :labels[s]+"<br>點下方挑選")+"</button>";
+  }).join("")+'<button class="btn save" id="save-outfit">儲存這套</button>';
+  document.querySelectorAll("[data-clear]").forEach(function(b){
+    b.onclick=function(){ if(sel[b.dataset.clear]){ sel[b.dataset.clear]=null;
+      renderPicks(); renderPreview(); } };});
+  $("save-outfit").onclick=function(){
+    if(!sel.top&&!sel.bottom&&!sel.shoes){toast("先選至少一件");return;}
+    rec.outfits.push(EW.makeOutfit(sel,items)); persist();
+    sel={top:null,bottom:null,shoes:null};
+    renderPicks(); renderPreview(); renderOutfits(); toast("穿搭已儲存");};
+}
+
+/* ===== 每日計畫（以 oid 參照，刪穿搭不錯位）===== */
+function dateStr(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+
+  "-"+String(d.getDate()).padStart(2,"0");}
+function todayStr(){return dateStr(new Date());}
+function addPlan(date,oid){
+  if(!date||!oid){toast("選日期和穿搭");return;}
+  var exists=rec.plans.some(function(p){return p.date===date&&p.oid===oid;});
+  if(exists){toast("這天已經排了這套");return;}
+  rec.plans.push({date:date,oid:oid}); persist(); renderPlans(); toast("已排入計畫");
+}
+function renderPlans(){
+  var plans=rec.plans.slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0;});
+  var today=todayStr();
+  $("plans").innerHTML=plans.length?plans.map(function(p){
+    var o=rec.outfits.find(function(x){return x.oid===p.oid;});
+    var thumbs="",label;
+    if(o){ var r=EW.resolveOutfit(o,items);
+      thumbs=[r.top,r.bottom,r.shoes].map(function(s){
+        return s.state==="ok"&&s.image?'<img src="'+s.image+'" alt="">':
+               "<span>"+(s.state==="empty"?"—":esc(s.name||"已移除"))+"</span>";}).join("");
+      label="第 "+(rec.outfits.indexOf(o)+1)+" 套穿搭";
+    } else label=esc(p.label||"穿搭已刪除（計畫保留）");
+    return '<div class="plan-item"><span class="thumbs">'+thumbs+'</span>'+
+      '<span class="grow">'+esc(p.date)+(p.date===today?'<span class="tag">今天</span>':"")+
+      "<br>"+label+'</span>'+
+      '<button class="btn ghost" data-plan="'+esc(p.date)+"|"+esc(p.oid||"")+'">刪除</button></div>';
+  }).join(""):'<p class="note" style="margin-top:10px">還沒有排計畫，選好日期和穿搭按「排入計畫」，或在穿搭卡按「排今天」。</p>';
+  document.querySelectorAll("[data-plan]").forEach(function(b){
+    b.onclick=function(){
+      var parts=b.dataset.plan.split("|");
+      rec.plans=rec.plans.filter(function(p){
+        return !(p.date===parts[0]&&(p.oid||"")===parts[1]);});
+      persist(); renderPlans();};});
+}
+$("save-plan").onclick=function(){addPlan($("plan-date").value,$("plan-outfit").value);};
+$("plan-today").onclick=function(){$("plan-date").value=todayStr();};
+$("plan-tomorrow").onclick=function(){
+  var d=new Date(); d.setDate(d.getDate()+1); $("plan-date").value=dateStr(d);};
+
+/* ===== 統計 ===== */
+function renderStats(){
+  var st=EW.computeStats(items);
+  $("total").textContent=money(st.total);
+  $("total-note").textContent="共 "+st.count+" 件，其中 "+st.pricedCount+" 件有價格"+
+    (st.unpricedCount?"，"+st.unpricedCount+" 件未填（留空不猜）":"");
+  $("stat-count").textContent=st.count;
+  $("stat-avg").textContent=st.avg!=null?money(st.avg):"—";
+  $("stat-max").textContent=st.max!=null?money(st.max):"—";
+  var maxSum=Math.max.apply(null,st.byCat.map(function(c){return c.sum||0;}).concat([1]));
+  $("cat-rows").innerHTML=st.byCat.map(function(c){
+    return "<tr><td>"+esc(c.category)+
+      (c.sum?'<div class="bar"><i style="width:'+Math.round(c.sum/maxSum*100)+'%"></i></div>':"")+
+      '</td><td class="r">'+c.count+'</td><td class="r">'+
+      (c.sum!=null?money(c.sum):"—")+"</td></tr>";}).join("");
+  $("price-rows").innerHTML=st.sorted.length?st.sorted.map(function(i){
+    return "<tr><td>"+esc(i.name)+(i.approx?'<span class="badge">約價</span>':"")+
+      "</td><td>"+esc(i.category)+'</td><td class="r">'+
+      (EW.isPriced(i)?money(i.price):"—")+"</td></tr>";}).join(""):
+    '<tr><td colspan="3" class="note">還沒有衣服</td></tr>';
+}
+
+/* ===== 備份匯出 / 匯入 ===== */
+$("export-btn").onclick=function(){
+  var blob=new Blob([JSON.stringify(EW.exportBackup(rec),null,2)],{type:"application/json"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="電子衣櫥紀錄備份-"+todayStr()+".json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  toast("備份已匯出");
+};
+$("import-btn").onclick=function(){$("import-file").click();};
+$("import-file").addEventListener("change",function(){
+  var f=this.files&&this.files[0]; this.value="";
+  if(!f) return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    var data; try{ data=JSON.parse(String(reader.result)); }
+    catch(e){ toast("備份檔讀不懂，沒有更動你的紀錄"); return; }
+    var r=EW.importBackup(rec,data,items);
+    if(!r.ok){ toast(r.error+"，沒有更動你的紀錄"); return; }
+    persist(); renderOutfits(); renderPlans();
+    toast("已還原：新增 "+r.addedOutfits+" 套穿搭、"+r.addedPlans+" 筆計畫");
+  };
+  reader.onerror=function(){toast("備份檔讀取失敗，沒有更動你的紀錄");};
+  reader.readAsText(f);
+});
+
+function renderAll(){
+  renderChips(); renderGrid(); renderPicks(); renderPreview();
+  renderOutfits(); renderPlans(); renderStats();
+}
+
+/* ===== 載入公開衣服資料：失敗時保留紀錄＋顯示上次同步版本 ===== */
+function loadData(manual){
+  dataState="loading";
+  fetch("data/wardrobe.json?v="+Date.now(),{cache:"no-store"})
+    .then(function(r){ if(!r.ok) throw new Error("http "+r.status); return r.json(); })
+    .then(function(d){
+      var clean=EW.sanitizeItems(d);
+      if(clean===null) throw new Error("bad data");
+      items=clean; dataState="ok"; banner(null);
+      try{ var s=JSON.stringify({at:new Date().toISOString(),items:items});
+        if(s.length<3500000) storage.setItem(EW.KEYS.cache,s); }catch(e){}
+      if(!rec) rec=EW.loadRecords(storage,items);
+      else { /* 衣服更新後重新對照名稱快照，紀錄本身不動 */
+        rec.outfits.forEach(function(o){
+          EW.SLOTS.forEach(function(s){
+            var it=o[s]?items.find(function(x){return String(x.id)===String(o[s]);}):null;
+            if(it&&(!o.names||!o.names[s])){ o.names=o.names||{}; o.names[s]=it.name; }});
+        }); persist(); }
+      renderAll();
+      if(rec.notices&&rec.notices.length) banner(rec.notices.join(" "),false);
+      if(manual) toast("衣服已重新同步");
+    })
+    .catch(function(){
+      dataState="error";
+      var cached=EW.safeParse(storage,EW.KEYS.cache,null).value;
+      items=(cached&&Array.isArray(cached.items))?cached.items:[];
+      if(!rec) rec=EW.loadRecords(storage,items);
+      renderAll();
+      banner(items.length?
+        "衣服資料暫時載入不到，先顯示上次同步的版本。你的穿搭與計畫紀錄都還在。":
+        "衣服資料暫時載入不到。你的穿搭與計畫紀錄都還在，網路恢復後重新載入即可。",true);
+    });
+}
+
+/* 先用本機紀錄＋快取衣服立即渲染（不等網路、紀錄先出現），再同步最新衣服 */
+(function init(){
+  var cached=EW.safeParse(storage,EW.KEYS.cache,null).value;
+  items=(cached&&Array.isArray(cached.items))?cached.items:[];
+  rec=EW.loadRecords(storage,items);
+  $("search").value=rec.settings.search||"";
+  $("search-clear").classList.toggle("hidden",!rec.settings.search);
+  $("plan-date").value=todayStr();
+  showTab(rec.settings.tab||"wardrobe",false);
+  renderAll();
+  if(rec.notices.length) banner(rec.notices.join(" "),false);
+  loadData(false);
+})();
+})();
 </script>
 </body>
 </html>

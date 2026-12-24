@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fdeef1"/>
+      <stop offset=".55" stop-color="#f6c9d4"/>
+      <stop offset="1" stop-color="#eeb0c1"/>
+    </linearGradient>
+    <linearGradient id="dress" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e58aa5"/>
+      <stop offset=".5" stop-color="#d96b8d"/>
+      <stop offset="1" stop-color="#c04f72"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a97c3f"/>
+      <stop offset=".5" stop-color="#f0d9a8"/>
+      <stop offset="1" stop-color="#b98a4b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".34" r=".55">
+      <stop offset="0" stop-color="#fff8e6" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#fff8e6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="112" fill="url(#glow)"/>
+  <!-- 法式拱門框 -->
+  <path d="M96 448 L96 208 Q96 84 256 84 Q416 84 416 208 L416 448"
+        fill="none" stroke="url(#gold)" stroke-width="9" stroke-linecap="round"/>
+  <path d="M122 448 L122 214 Q122 110 256 110 Q390 110 390 214 L390 448"
+        fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
+  <!-- 衣架 -->
+  <path d="M256 128 q0 -34 30 -34 q26 0 26 24 q0 20 -26 26 q-30 7 -30 30"
+        fill="none" stroke="url(#gold)" stroke-width="13" stroke-linecap="round"/>
+  <path d="M256 176 L158 232 Q148 238 156 246 Q162 252 172 246 L256 200 L340 246 Q350 252 356 246 Q364 238 354 232 Z"
+        fill="url(#gold)"/>
+  <!-- 洋裝 -->
+  <path d="M206 216 Q256 244 306 216 L318 268 Q322 292 306 306
+           Q356 356 378 438 Q380 450 366 452 Q256 466 146 452 Q132 450 134 438
+           Q156 356 206 306 Q190 292 194 268 Z"
+        fill="url(#dress)"/>
+  <!-- 裙襬褶線 -->
+  <path d="M256 318 Q250 386 246 452 M214 312 Q196 382 184 448 M298 312 Q316 382 328 448"
+        fill="none" stroke="#ffffff" stroke-opacity=".38" stroke-width="7" stroke-linecap="round"/>
+  <!-- 腰帶與蝴蝶結 -->
+  <path d="M202 300 Q256 318 310 300 L312 322 Q256 340 200 322 Z" fill="url(#gold)"/>
+  <path d="M256 311 L216 292 Q204 288 206 302 Q208 318 224 318 L256 311
+           L288 318 Q304 318 306 302 Q308 288 296 292 Z" fill="#f3d9a4"/>
+  <circle cx="256" cy="311" r="11" fill="url(#gold)"/>
+  <!-- 領口蕾絲點 -->
+  <circle cx="226" cy="228" r="6" fill="#fff3f6"/>
+  <circle cx="256" cy="238" r="6" fill="#fff3f6"/>
+  <circle cx="286" cy="228" r="6" fill="#fff3f6"/>
+  <!-- 星光 -->
+  <path d="M128 150 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6 Z" fill="#e8cfa3"/>
+  <path d="M386 168 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5 Z" fill="#e8cfa3"/>
+  <path d="M356 108 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 Z" fill="#ffffff" fill-opacity=".85"/>
+</svg>
